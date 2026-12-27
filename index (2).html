@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CargaMax — Treino &amp; Macros</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <div>
+        <h1>CargaMax</h1>
+        <small id="status-conexao">Offline pronto (localStorage)</small>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Navegação principal">
+      <button type="button" class="tab-btn active" data-tab="treino" role="tab" aria-selected="true">Treino</button>
+      <button type="button" class="tab-btn" data-tab="catalogo" role="tab" aria-selected="false">Exercícios</button>
+      <button type="button" class="tab-btn" data-tab="macros" role="tab" aria-selected="false">Macros</button>
+      <button type="button" class="tab-btn" data-tab="dados" role="tab" aria-selected="false">Dados</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ABA TREINO -->
+    <section id="tab-treino" class="tab-panel active" role="tabpanel">
+      <div class="card actions-bar">
+        <button type="button" id="btn-iniciar-livre" class="btn primary">INICIAR TREINO LIVRE</button>
+        <button type="button" id="btn-carregar-ppl" class="btn">Carregar PPL (Elevação Pélvica)</button>
+        <button type="button" id="btn-finalizar-treino" class="btn danger">Finalizar Treino</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2 id="treino-titulo">Sessão Livre</h2>
+            <span id="treino-contador" class="badge">0 séries</span>
+          </div>
+
+          <form id="form-serie" class="form-grid">
+            <label>
+              Exercício
+              <input type="text" id="input-exercicio" list="lista-exercicios-dl" placeholder="Ex: Supino reto, Voador..." required />
+              <datalist id="lista-exercicios-dl"></datalist>
+            </label>
+            <label>
+              Carga (kg)
+              <input type="number" id="input-carga" step="0.5" min="0" value="60" required />
+            </label>
+            <label>
+              Reps
+              <input type="number" id="input-reps" min="1" value="10" required />
+            </label>
+            <button type="submit" id="btn-add-serie" class="btn primary">Adicionar Série</button>
+          </form>
+
+          <div id="historico-sessao" class="list-stack"></div>
+        </div>
+
+        <div class="card">
+          <h2>Cronômetro de Descanso</h2>
+          <div id="timer-display" class="timer-display">01:30</div>
+          <p id="timer-alvo" class="muted">Parado</p>
+          <div class="timer-controls">
+            <button type="button" class="btn" data-timer="60">60s</button>
+            <button type="button" class="btn" data-timer="90">90s</button>
+            <button type="button" class="btn" data-timer="120">120s</button>
+            <button type="button" id="btn-timer-parar" class="btn danger">Parar</button>
+          </div>
+
+          <hr class="sep" />
+          <h3>Histórico Recente</h3>
+          <div id="historico-treinos" class="list-stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA CATÁLOGO -->
+    <section id="tab-catalogo" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <div class="card-header">
+          <h2>Biblioteca de Exercícios</h2>
+          <span id="catalogo-total" class="badge">0 itens</span>
+        </div>
+        <div class="search-row">
+          <input type="search" id="input-busca-exercicio" placeholder="Buscar por nome ou apelido (ex: peck deck, voador, elevação)..." />
+          <button type="button" id="btn-limpar-busca" class="btn">Limpar</button>
+        </div>
+        <div id="lista-catalogo" class="catalog-grid"></div>
+      </div>
+    </section>
+
+    <!-- ABA MACROS -->
+    <section id="tab-macros" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <div class="card-header">
+          <h2>Diário de Macros</h2>
+          <span id="resumo-macros" class="badge">0 g proteína · 0 kcal</span>
+        </div>
+        <form id="form-macro" class="form-grid">
+          <label>
+            Alimento / Refeição
+            <input type="text" id="input-alimento" placeholder="Ex: Ovos inteiros, Albumina, Arroz..." required />
+          </label>
+          <label>
+            Proteína (g)
+            <input type="number" id="input-proteina" step="0.1" min="0" value="22" required />
+          </label>
+          <label>
+            Calorias (kcal)
+            <input type="number" id="input-kcal" step="1" min="0" value="180" required />
+          </label>
+          <button type="submit" id="btn-add-macro" class="btn primary">Registrar</button>
+        </form>
+        <div id="lista-macros" class="list-stack"></div>
+      </div>
+    </section>
+
+    <!-- ABA DADOS -->
+    <section id="tab-dados" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <h2>Backup &amp; Sincronização</h2>
+        <div class="actions-bar">
+          <button type="button" id="btn-export-json" class="btn primary">Exportar JSON</button>
+          <button type="button" id="btn-export-csv" class="btn">Exportar CSV</button>
+          <button type="button" id="btn-sync-server" class="btn">Sincronizar Python (:8000)</button>
+          <button type="button" id="btn-limpar-tudo" class="btn danger">Limpar Dados Locais</button>
+        </div>
+        <pre id="debug-output" class="code-box">Pronto.</pre>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
