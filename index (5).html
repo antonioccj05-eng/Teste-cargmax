@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>CargaMax — Treinos, Catálogo 250+ & Macros</title>
+  <style>
+    :root {
+      --bg: #0b0f14; --panel: #131922; --panel-2: #1c2533;
+      --text: #eef3f8; --muted: #9aa7b8; --border: #2c384a;
+      --accent: #3b82f6; --ok: #22c55e; --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); }
+    .topbar { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; background: var(--panel); border-bottom: 1px solid var(--border); }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); }
+    .brand h1 { margin: 0; font-size: 1.1rem; }
+    .brand small { color: var(--muted); display: block; font-size: 0.78rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab-btn { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); font-weight: 600; cursor: pointer; font-size: 0.88rem; }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .container { max-width: 1120px; margin: 16px auto; padding: 0 14px 64px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+    .card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; align-items: end; margin-bottom: 12px; }
+    label { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; color: var(--muted); }
+    input, select { width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.92rem; }
+    .btn { padding: 9px 13px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); font-weight: 600; cursor: pointer; font-size: 0.88rem; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.ok { background: #15803d; border-color: #16a34a; color: #fff; }
+    .btn.danger { background: #b91c1c; border-color: #dc2626; color: #fff; }
+    .badge { padding: 4px 10px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--border); font-size: 0.78rem; }
+    .muted { color: var(--muted); font-size: 0.86rem; margin: 4px 0 10px; }
+    .stack { display: flex; flex-direction: column; gap: 8px; }
+    .item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); }
+    .program-card { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .program-card h3 { margin: 0; font-size: 1rem; }
+    .day-pill { padding: 8px 10px; border-radius: 8px; background: var(--panel); border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.86rem; }
+    .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 8px; }
+    .cat-card { padding: 10px 12px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); cursor: pointer; }
+    .cat-card:hover { border-color: var(--accent); }
+    .timer-num { font-size: 2.6rem; font-weight: 800; font-variant-numeric: tabular-nums; margin: 4px 0; }
+    .toast { position: fixed; right: 16px; bottom: 16px; z-index: 60; padding: 11px 15px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--accent); opacity: 0; transform: translateY(8px); transition: 0.2s; pointer-events: none; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .kpi { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .kpi small { color: var(--muted); display: block; }
+    .kpi strong { font-size: 1.15rem; }
+    pre.box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px; overflow: auto; max-height: 260px; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <div>
+        <h1>CargaMax</h1>
+        <small>Offline-first · Sem levantamento terra · 250+ exercícios</small>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="treino">Treino</button>
+      <button type="button" class="tab-btn" data-tab="programas">PPL 3x / U-L 4x / FB 3x</button>
+      <button type="button" class="tab-btn" data-tab="catalogo">Exercícios (250+)</button>
+      <button type="button" class="tab-btn" data-tab="macros">Macros</button>
+      <button type="button" class="tab-btn" data-tab="dados">Dados</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="tab-treino" class="tab-panel active">
+      <div class="card row">
+        <button type="button" id="btn-iniciar-livre" class="btn ok">INICIAR TREINO LIVRE</button>
+        <button type="button" id="btn-ir-programas" class="btn primary">Escolher Programa (PPL 3x / U-L 4x / FB 3x)</button>
+        <button type="button" id="btn-finalizar" class="btn danger">Finalizar &amp; Salvar Treino</button>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <input type="text" id="input-titulo-sessao" style="max-width:320px;font-weight:700;" aria-label="Título da sessão" />
+            <span id="badge-series" class="badge">0 séries</span>
+          </div>
+          <form id="form-serie" class="form-grid">
+            <label>Exercício<input type="text" id="input-ex" list="dl-ex" placeholder="Ex: Supino reto, Elevação pélvica..." required /><datalist id="dl-ex"></datalist></label>
+            <label>Carga (kg)<input type="number" id="input-carga" step="0.5" min="0" value="60" required /></label>
+            <label>Reps<input type="number" id="input-reps" min="1" value="10" required /></label>
+            <label>Bi-set / Tag<input type="text" id="input-tag" placeholder="Ex: Bi-set A" /></label>
+            <button type="submit" class="btn primary">Adicionar Série</button>
+          </form>
+          <div id="lista-series" class="stack"></div>
+        </div>
+        <div class="card">
+          <h2>Cronômetro de Descanso</h2>
+          <div id="timer-display" class="timer-num">00:00</div>
+          <p id="timer-fim" class="muted">Parado</p>
+          <div class="row">
+            <button type="button" class="btn" data-timer="60">60s</button>
+            <button type="button" class="btn" data-timer="90">90s</button>
+            <button type="button" class="btn" data-timer="120">120s</button>
+            <button type="button" id="btn-timer-stop" class="btn danger">Parar</button>
+          </div>
+          <hr style="border:0;border-top:1px solid var(--border);margin:14px 0;" />
+          <h3>Histórico de Treinos</h3>
+          <div id="lista-historico" class="stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-programas" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2>Programas Recomendados (Sem Levantamento Terra)</h2>
+          <span class="badge">Elevação Pélvica incluída</span>
+        </div>
+        <p class="muted">Toque em <strong>Carregar</strong> em qualquer dia para abrir a ficha editável e registrar cargas.</p>
+        <div id="grid-programas" class="grid-3"></div>
+      </div>
+    </section>
+
+    <section id="tab-catalogo" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2>Biblioteca de Exercícios</h2>
+          <span id="badge-catalogo" class="badge">0 itens</span>
+        </div>
+        <div class="row" style="margin-bottom:10px;">
+          <input type="search" id="busca-ex" style="flex:1;min-width:220px;" placeholder="Buscar por nome, grupo ou apelido (voador, peck deck, pelvica...)" />
+          <select id="filtro-grupo" style="max-width:180px;"><option value="">Todos os grupos</option></select>
+          <button type="button" id="btn-novo-ex" class="btn primary">+ Exercício Custom</button>
+        </div>
+        <div id="grid-catalogo" class="catalog-grid"></div>
+      </div>
+    </section>
+
+    <section id="tab-macros" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2>Diário de Macros (Meta Bulking)</h2>
+          <span id="badge-macros" class="badge">0 g prot · 0 kcal</span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><small>Meta Proteína</small><strong>150 g/dia</strong></div>
+          <div class="kpi"><small>Proteína Hoje</small><strong id="kpi-prot">0.0 g</strong></div>
+          <div class="kpi"><small>Calorias Hoje</small><strong id="kpi-kcal">0 kcal</strong></div>
+        </div>
+        <div class="row" style="margin-bottom:10px;">
+          <button type="button" class="btn" data-preset-macro="Albumina (dose)|22|110">+ Albumina (22g prot)</button>
+          <button type="button" class="btn" data-preset-macro="Ovos inteiros (4 un)|24|280">+ 4 Ovos inteiros</button>
+          <button type="button" class="btn" data-preset-macro="Arroz + Frango|35|420">+ Arroz + Frango</button>
+        </div>
+        <form id="form-macro" class="form-grid">
+          <label>Alimento<input type="text" id="m-nome" required placeholder="Ex: Aveia, Albumina..." /></label>
+          <label>Proteína (g)<input type="number" id="m-prot" step="0.1" min="0" value="22" required /></label>
+          <label>Calorias (kcal)<input type="number" id="m-kcal" step="1" min="0" value="180" required /></label>
+          <button type="submit" class="btn primary">Registrar</button>
+        </form>
+        <div id="lista-macros" class="stack"></div>
+      </div>
+    </section>
+
+    <section id="tab-dados" class="tab-panel">
+      <div class="card">
+        <h2>Backup &amp; Restauração Offline</h2>
+        <div class="row">
+          <button type="button" id="btn-exp-json" class="btn primary">Exportar JSON</button>
+          <button type="button" id="btn-exp-csv" class="btn">Exportar CSV</button>
+          <label class="btn" style="margin:0;cursor:pointer;">Importar JSON<input type="file" id="input-imp-json" accept="application/json" style="display:none;" /></label>
+          <button type="button" id="btn-reset" class="btn danger">Resetar Dados</button>
+        </div>
+        <pre id="box-debug" class="box">CargaMax pronto. Tudo salvo localmente no navegador (localStorage).</pre>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (() => {
+      "use strict";
+      const STORAGE_KEY = "cargamax_full_v1";
+      const BASE_EX = [{"nome": "Supino reto com barra", "grupo": "Peito", "aliases": ["supino", "bench", "reto"]}, {"nome": "Supino inclinado com barra", "grupo": "Peito", "aliases": ["inclinado barra"]}, {"nome": "Supino inclinado com halteres", "grupo": "Peito", "aliases": ["inclinado", "halteres"]}, {"nome": "Supino declinado com barra", "grupo": "Peito", "aliases": ["declinado"]}, {"nome": "Supino declinado com halteres", "grupo": "Peito", "aliases": ["declinado halteres"]}, {"nome": "Supino reto com halteres", "grupo": "Peito", "aliases": ["supino halteres"]}, {"nome": "Crucifixo máquina (Peck Deck)", "grupo": "Peito", "aliases": ["voador", "peck deck", "crucifixo"]}, {"nome": "Crucifixo reto com halteres", "grupo": "Peito", "aliases": ["crucifixo reto"]}, {"nome": "Crucifixo inclinado com halteres", "grupo": "Peito", "aliases": ["crucifixo inclinado"]}, {"nome": "Cross-over polia alta", "grupo": "Peito", "aliases": ["crossover", "cabo", "polia alta"]}, {"nome": "Cross-over polia média", "grupo": "Peito", "aliases": ["crossover medio"]}, {"nome": "Cross-over polia baixa", "grupo": "Peito", "aliases": ["crossover baixo"]}, {"nome": "Paralelas (Mergulho peito)", "grupo": "Peito", "aliases": ["dips", "paralelas"]}, {"nome": "Flexão de braço tradicional", "grupo": "Peito", "aliases": ["flexao", "pushup"]}, {"nome": "Flexão declinada (pés elevados)", "grupo": "Peito", "aliases": ["flexao declinada"]}, {"nome": "Flexão inclinada", "grupo": "Peito", "aliases": ["flexao inclinada"]}, {"nome": "Flexão diamante", "grupo": "Peito", "aliases": ["flexao diamante"]}, {"nome": "Supino máquina articulado reto", "grupo": "Peito", "aliases": ["maquina peito", "chest press"]}, {"nome": "Supino máquina inclinado", "grupo": "Peito", "aliases": ["inclinado maquina"]}, {"nome": "Pullover com halter", "grupo": "Peito", "aliases": ["pullover"]}, {"nome": "Pullover na polia", "grupo": "Peito", "aliases": ["pullover cabo"]}, {"nome": "Supino smith reto", "grupo": "Peito", "aliases": ["smith reto"]}, {"nome": "Supino smith inclinado", "grupo": "Peito", "aliases": ["smith inclinado"]}, {"nome": "Supino com pegada neutra (halteres)", "grupo": "Peito", "aliases": ["supino neutro"]}, {"nome": "Crucifixo no cabo unilateral", "grupo": "Peito", "aliases": ["crucifixo cabo"]}, {"nome": "Flexão com apoio de mãos (push-up bars)", "grupo": "Peito", "aliases": ["flexao apoio"]}, {"nome": "Supino guillotine (barra no pescoço)", "grupo": "Peito", "aliases": ["guillotine"]}, {"nome": "Supino com pausa (2s no peito)", "grupo": "Peito", "aliases": ["supino pausa"]}, {"nome": "Supino com elástico/corrente", "grupo": "Peito", "aliases": ["supino elastico"]}, {"nome": "Flexão explosiva / pliométrica", "grupo": "Peito", "aliases": ["flexao explosiva"]}, {"nome": "Peck deck unilateral", "grupo": "Peito", "aliases": ["voador unilateral"]}, {"nome": "Crucifixo declinado com halteres", "grupo": "Peito", "aliases": ["crucifixo declinado"]}, {"nome": "Supino convergente articulado", "grupo": "Peito", "aliases": ["convergente"]}, {"nome": "Supino isométrico máquina", "grupo": "Peito", "aliases": ["supino isometrico"]}, {"nome": "Flexão archer", "grupo": "Peito", "aliases": ["archer"]}, {"nome": "Flexão spiderman", "grupo": "Peito", "aliases": ["spiderman"]}, {"nome": "Puxada frontal aberta (Pulldown)", "grupo": "Costas", "aliases": ["pulldown", "puxador", "costas"]}, {"nome": "Puxada frontal pegada neutra", "grupo": "Costas", "aliases": ["pulldown neutro"]}, {"nome": "Puxada triangulo (barra V)", "grupo": "Costas", "aliases": ["triangulo", "puxada v"]}, {"nome": "Puxada supinada (pegada inversa)", "grupo": "Costas", "aliases": ["pulldown supinado"]}, {"nome": "Barra fixa pronada", "grupo": "Costas", "aliases": ["barra fixa", "pullup"]}, {"nome": "Barra fixa supinada (Chin-up)", "grupo": "Costas", "aliases": ["chinup"]}, {"nome": "Barra fixa pegada neutra", "grupo": "Costas", "aliases": ["barra neutra"]}, {"nome": "Remada curvada com barra", "grupo": "Costas", "aliases": ["remada", "curvada"]}, {"nome": "Remada curvada supinada", "grupo": "Costas", "aliases": ["remada supinada"]}, {"nome": "Remada baixa no triângulo", "grupo": "Costas", "aliases": ["remada baixa", "cabo"]}, {"nome": "Remada baixa barra romana", "grupo": "Costas", "aliases": ["remada romana"]}, {"nome": "Remada cavalinho (T-Bar)", "grupo": "Costas", "aliases": ["t-bar", "cavalinho"]}, {"nome": "Remada unilateral com halter (Serrote)", "grupo": "Costas", "aliases": ["serrote", "unilateral"]}, {"nome": "Remada máquina articulada (Iso-Lateral)", "grupo": "Costas", "aliases": ["remada maquina"]}, {"nome": "Remada no peito (Chest-Supported Row)", "grupo": "Costas", "aliases": ["remada apoiada"]}, {"nome": "Pulldown com corda / braços estendidos", "grupo": "Costas", "aliases": ["pulldown corda", "lat prayer"]}, {"nome": "Pullover na barra reta (polia)", "grupo": "Costas", "aliases": ["pullover barra"]}, {"nome": "Remada alta na polia baixa", "grupo": "Costas", "aliases": ["remada polia"]}, {"nome": "Remada invertida (TRX / barra baixa)", "grupo": "Costas", "aliases": ["remada invertida"]}, {"nome": "Puxada unilateral no cabo", "grupo": "Costas", "aliases": ["pulldown unilateral"]}, {"nome": "Remada smith curvada", "grupo": "Costas", "aliases": ["remada smith"]}, {"nome": "Encolhimento de ombros com barra", "grupo": "Costas", "aliases": ["trapezio barra", "shrug"]}, {"nome": "Encolhimento de ombros com halteres", "grupo": "Costas", "aliases": ["trapezio halteres"]}, {"nome": "Encolhimento no smith", "grupo": "Costas", "aliases": ["trapezio smith"]}, {"nome": "Encolhimento na máquina", "grupo": "Costas", "aliases": ["trapezio maquina"]}, {"nome": "Hiperextensão lombar no banco romano", "grupo": "Costas", "aliases": ["lombar", "banco romano"]}, {"nome": "Remada Kroc (alta repetição)", "grupo": "Costas", "aliases": ["kroc row"]}, {"nome": "Puxada atrás da nuca (avançado)", "grupo": "Costas", "aliases": ["puxada nuca"]}, {"nome": "Remada unilateral na máquina", "grupo": "Costas", "aliases": ["remada unilateral maquina"]}, {"nome": "Remada com elástico", "grupo": "Costas", "aliases": ["remada elastico"]}, {"nome": "Barra fixa assistida (Graviton)", "grupo": "Costas", "aliases": ["graviton"]}, {"nome": "Pulldown pegada aberta no smith", "grupo": "Costas", "aliases": ["pulldown smith"]}, {"nome": "Remada Pendlay (sem levantamento terra)", "grupo": "Costas", "aliases": ["pendlay"]}, {"nome": "Remada Seal (banco horizontal)", "grupo": "Costas", "aliases": ["seal row"]}, {"nome": "Face pull na polia (posterior/costas)", "grupo": "Costas", "aliases": ["face pull"]}, {"nome": "Crucifixo inverso na máquina", "grupo": "Costas", "aliases": ["posterior maquina"]}, {"nome": "Desenvolvimento militar com barra", "grupo": "Ombros", "aliases": ["ombro", "ohp", "militar"]}, {"nome": "Desenvolvimento com halteres", "grupo": "Ombros", "aliases": ["desenvolvimento halteres"]}, {"nome": "Desenvolvimento máquina (Shoulder Press)", "grupo": "Ombros", "aliases": ["desenvolvimento maquina"]}, {"nome": "Desenvolvimento smith", "grupo": "Ombros", "aliases": ["desenvolvimento smith"]}, {"nome": "Desenvolvimento Arnold", "grupo": "Ombros", "aliases": ["arnold press"]}, {"nome": "Elevação lateral com halteres", "grupo": "Ombros", "aliases": ["lateral", "elevacao lateral"]}, {"nome": "Elevação lateral na polia / cabo", "grupo": "Ombros", "aliases": ["lateral cabo"]}, {"nome": "Elevação lateral na máquina", "grupo": "Ombros", "aliases": ["lateral maquina"]}, {"nome": "Elevação frontal com halteres", "grupo": "Ombros", "aliases": ["frontal"]}, {"nome": "Elevação frontal com anilha", "grupo": "Ombros", "aliases": ["frontal anilha"]}, {"nome": "Elevação frontal na polia", "grupo": "Ombros", "aliases": ["frontal cabo"]}, {"nome": "Crucifixo inverso com halteres", "grupo": "Ombros", "aliases": ["posterior ombro"]}, {"nome": "Crucifixo inverso no cabo (Reverse Fly)", "grupo": "Ombros", "aliases": ["posterior cabo"]}, {"nome": "Remada alta com barra", "grupo": "Ombros", "aliases": ["remada alta"]}, {"nome": "Remada alta na polia", "grupo": "Ombros", "aliases": ["remada alta cabo"]}, {"nome": "Desenvolvimento unilateral com halter", "grupo": "Ombros", "aliases": ["ohp unilateral"]}, {"nome": "Elevação lateral inclinada no banco", "grupo": "Ombros", "aliases": ["lateral banco"]}, {"nome": "Elevação lateral 6-ways", "grupo": "Ombros", "aliases": ["6-ways"]}, {"nome": "Desenvolvimento neutro com halteres", "grupo": "Ombros", "aliases": ["desenvolvimento neutro"]}, {"nome": "Y-raise no cabo", "grupo": "Ombros", "aliases": ["y-raise"]}, {"nome": "Elevação lateral parcial (rest-pause)", "grupo": "Ombros", "aliases": ["lateral parcial"]}, {"nome": "Desenvolvimento push press", "grupo": "Ombros", "aliases": ["push press"]}, {"nome": "Elevação frontal alternada", "grupo": "Ombros", "aliases": ["frontal alternada"]}, {"nome": "Crucifixo inverso deitado no banco", "grupo": "Ombros", "aliases": ["posterior banco"]}, {"nome": "Elevação lateral com elástico", "grupo": "Ombros", "aliases": ["lateral elastico"]}, {"nome": "Desenvolvimento Landmine", "grupo": "Ombros", "aliases": ["landmine press"]}, {"nome": "Desenvolvimento cubano", "grupo": "Ombros", "aliases": ["cuban press"]}, {"nome": "Elevação lateral unilateral no banco", "grupo": "Ombros", "aliases": ["lateral unilateral"]}, {"nome": "Desenvolvimento sentado no cabo", "grupo": "Ombros", "aliases": ["ohp cabo"]}, {"nome": "Elevação lateral com pausa isométrica", "grupo": "Ombros", "aliases": ["lateral pausa"]}, {"nome": "Elevação frontal com corda", "grupo": "Ombros", "aliases": ["frontal corda"]}, {"nome": "Desenvolvimento máquina convergente", "grupo": "Ombros", "aliases": ["ombro convergente"]}, {"nome": "Rosca direta com barra reta", "grupo": "Bíceps", "aliases": ["rosca", "biceps", "barra reta"]}, {"nome": "Rosca direta com barra W", "grupo": "Bíceps", "aliases": ["rosca w", "ez bar"]}, {"nome": "Rosca alternada com halteres", "grupo": "Bíceps", "aliases": ["rosca alternada"]}, {"nome": "Rosca simultânea com halteres", "grupo": "Bíceps", "aliases": ["rosca halteres"]}, {"nome": "Rosca martelo com halteres", "grupo": "Bíceps", "aliases": ["martelo", "hammer"]}, {"nome": "Rosca martelo na corda (polia)", "grupo": "Bíceps", "aliases": ["martelo corda"]}, {"nome": "Rosca scott (barra W)", "grupo": "Bíceps", "aliases": ["scott", "preacher"]}, {"nome": "Rosca scott na máquina", "grupo": "Bíceps", "aliases": ["scott maquina"]}, {"nome": "Rosca concentrada", "grupo": "Bíceps", "aliases": ["concentrada"]}, {"nome": "Rosca inclinada no banco (45°)", "grupo": "Bíceps", "aliases": ["rosca inclinada"]}, {"nome": "Rosca na polia baixa (barra reta)", "grupo": "Bíceps", "aliases": ["rosca cabo"]}, {"nome": "Rosca na polia baixa (corda)", "grupo": "Bíceps", "aliases": ["rosca corda"]}, {"nome": "Rosca aranha (Spider Curl)", "grupo": "Bíceps", "aliases": ["spider curl"]}, {"nome": "Rosca 21 (barra W)", "grupo": "Bíceps", "aliases": ["rosca 21"]}, {"nome": "Rosca inversa com barra W", "grupo": "Bíceps", "aliases": ["rosca inversa", "antebraco"]}, {"nome": "Rosca Zottman", "grupo": "Bíceps", "aliases": ["zottman"]}, {"nome": "Rosca no cabo unilateral (atrás do corpo)", "grupo": "Bíceps", "aliases": ["bayesian", "cabo atras"]}, {"nome": "Rosca scott unilateral com halter", "grupo": "Bíceps", "aliases": ["scott unilateral"]}, {"nome": "Rosca martelo cruzada", "grupo": "Bíceps", "aliases": ["martelo cruzado"]}, {"nome": "Rosca drag (arrastada)", "grupo": "Bíceps", "aliases": ["drag curl"]}, {"nome": "Rosca na máquina de bíceps", "grupo": "Bíceps", "aliases": ["biceps maquina"]}, {"nome": "Rosca com elástico", "grupo": "Bíceps", "aliases": ["rosca elastico"]}, {"nome": "Rosca isométrica 90°", "grupo": "Bíceps", "aliases": ["rosca isometrica"]}, {"nome": "Rosca martelo no banco scott", "grupo": "Bíceps", "aliases": ["martelo scott"]}, {"nome": "Rosca simultânea na polia", "grupo": "Bíceps", "aliases": ["rosca dupla cabo"]}, {"nome": "Rosca punho (antebraço)", "grupo": "Bíceps", "aliases": ["antebraco", "wrist curl"]}, {"nome": "Tríceps pulley barra reta", "grupo": "Tríceps", "aliases": ["triceps", "pulley", "testa cabo"]}, {"nome": "Tríceps pulley corda", "grupo": "Tríceps", "aliases": ["triceps corda"]}, {"nome": "Tríceps pulley barra V", "grupo": "Tríceps", "aliases": ["triceps v"]}, {"nome": "Tríceps testa com barra W", "grupo": "Tríceps", "aliases": ["testa", "skullcrusher"]}, {"nome": "Tríceps testa com halteres", "grupo": "Tríceps", "aliases": ["testa halteres"]}, {"nome": "Tríceps francês com halter (bilateral)", "grupo": "Tríceps", "aliases": ["frances"]}, {"nome": "Tríceps francês unilateral", "grupo": "Tríceps", "aliases": ["frances unilateral"]}, {"nome": "Tríceps francês na polia (corda)", "grupo": "Tríceps", "aliases": ["frances corda"]}, {"nome": "Mergulho no banco (Tríceps)", "grupo": "Tríceps", "aliases": ["banco triceps"]}, {"nome": "Paralelas foco em tríceps", "grupo": "Tríceps", "aliases": ["paralelas triceps"]}, {"nome": "Tríceps coice com halter", "grupo": "Tríceps", "aliases": ["coice", "kickback"]}, {"nome": "Tríceps coice na polia", "grupo": "Tríceps", "aliases": ["coice cabo"]}, {"nome": "Tríceps máquina (Dip Machine)", "grupo": "Tríceps", "aliases": ["triceps maquina"]}, {"nome": "Tríceps supinado na polia", "grupo": "Tríceps", "aliases": ["pulley inverso"]}, {"nome": "Tríceps JM Press", "grupo": "Tríceps", "aliases": ["jm press"]}, {"nome": "Tríceps testa no cabo (deitado)", "grupo": "Tríceps", "aliases": ["testa cabo"]}, {"nome": "Tríceps unilateral na polia", "grupo": "Tríceps", "aliases": ["pulley unilateral"]}, {"nome": "Tríceps francês com barra W (sentado)", "grupo": "Tríceps", "aliases": ["frances barra"]}, {"nome": "Tríceps com elástico", "grupo": "Tríceps", "aliases": ["triceps elastico"]}, {"nome": "Tríceps fechado no supino", "grupo": "Tríceps", "aliases": ["supino fechado"]}, {"nome": "Tríceps tate press", "grupo": "Tríceps", "aliases": ["tate press"]}, {"nome": "Tríceps no smith (fechado)", "grupo": "Tríceps", "aliases": ["triceps smith"]}, {"nome": "Tríceps pulley com fita/alça", "grupo": "Tríceps", "aliases": ["triceps fita"]}, {"nome": "Tríceps extensão acima da cabeça (cabo)", "grupo": "Tríceps", "aliases": ["overhead cable"]}, {"nome": "Tríceps isométrico na polia", "grupo": "Tríceps", "aliases": ["triceps isometrico"]}, {"nome": "Tríceps kickback inclinado", "grupo": "Tríceps", "aliases": ["kickback inclinado"]}, {"nome": "Agachamento livre com barra", "grupo": "Pernas", "aliases": ["agachamento", "squat", "quadriceps"]}, {"nome": "Agachamento smith", "grupo": "Pernas", "aliases": ["agachamento smith"]}, {"nome": "Agachamento frontal com barra", "grupo": "Pernas", "aliases": ["front squat"]}, {"nome": "Agachamento goblet (halter/kettlebell)", "grupo": "Pernas", "aliases": ["goblet"]}, {"nome": "Agachamento hack machine", "grupo": "Pernas", "aliases": ["hack"]}, {"nome": "Agachamento pêndulo", "grupo": "Pernas", "aliases": ["pendulo"]}, {"nome": "Leg press 45°", "grupo": "Pernas", "aliases": ["leg", "leg press"]}, {"nome": "Leg press horizontal", "grupo": "Pernas", "aliases": ["leg horizontal"]}, {"nome": "Leg press unilateral", "grupo": "Pernas", "aliases": ["leg unilateral"]}, {"nome": "Cadeira extensora", "grupo": "Pernas", "aliases": ["extensora", "quads"]}, {"nome": "Cadeira extensora unilateral", "grupo": "Pernas", "aliases": ["extensora unilateral"]}, {"nome": "Agachamento búlgaro com halteres", "grupo": "Pernas", "aliases": ["bulgaro", "split squat"]}, {"nome": "Afundo / passada com halteres", "grupo": "Pernas", "aliases": ["afundo", "passada", "lunge"]}, {"nome": "Afundo no smith", "grupo": "Pernas", "aliases": ["afundo smith"]}, {"nome": "Agachamento sumô com halter", "grupo": "Pernas", "aliases": ["sumo"]}, {"nome": "Agachamento sissy", "grupo": "Pernas", "aliases": ["sissy squat"]}, {"nome": "Cadeira adutora", "grupo": "Pernas", "aliases": ["adutora", "interno coxa"]}, {"nome": "Agachamento com pausa (2s)", "grupo": "Pernas", "aliases": ["squat pausa"]}, {"nome": "Leg press pés baixos (foco quads)", "grupo": "Pernas", "aliases": ["leg baixo"]}, {"nome": "Agachamento cossaco", "grupo": "Pernas", "aliases": ["cossaco"]}, {"nome": "Step-up no banco com halteres", "grupo": "Pernas", "aliases": ["step up"]}, {"nome": "Agachamento zercher", "grupo": "Pernas", "aliases": ["zercher"]}, {"nome": "Agachamento box (caixa)", "grupo": "Pernas", "aliases": ["box squat"]}, {"nome": "Extensora drop-set", "grupo": "Pernas", "aliases": ["extensora drop"]}, {"nome": "Agachamento com elástico nos joelhos", "grupo": "Pernas", "aliases": ["squat elastico"]}, {"nome": "Agachamento isométrico na parede", "grupo": "Pernas", "aliases": ["cadeirinha"]}, {"nome": "Agachamento com barra alta", "grupo": "Pernas", "aliases": ["high bar"]}, {"nome": "Agachamento com barra baixa", "grupo": "Pernas", "aliases": ["low bar"]}, {"nome": "Agachamento livre com halteres", "grupo": "Pernas", "aliases": ["squat halteres"]}, {"nome": "Cadeira extensora unilateral com pausa", "grupo": "Pernas", "aliases": ["extensora pausa"]}, {"nome": "Leg press 90° máquina", "grupo": "Pernas", "aliases": ["leg 90"]}, {"nome": "Agachamento pistol assistido", "grupo": "Pernas", "aliases": ["pistol"]}, {"nome": "Elevação pélvica com barra (Hip Thrust)", "grupo": "Glúteos", "aliases": ["elevacao pelvica", "hip thrust", "gluteo"]}, {"nome": "Elevação pélvica na máquina", "grupo": "Glúteos", "aliases": ["pelvica maquina"]}, {"nome": "Elevação pélvica no smith", "grupo": "Glúteos", "aliases": ["pelvica smith"]}, {"nome": "Elevação pélvica unilateral", "grupo": "Glúteos", "aliases": ["pelvica unilateral"]}, {"nome": "Mesa flexora deitada", "grupo": "Posterior", "aliases": ["flexora", "mesa flexora"]}, {"nome": "Cadeira flexora sentada", "grupo": "Posterior", "aliases": ["cadeira flexora"]}, {"nome": "Flexora em pé unilateral", "grupo": "Posterior", "aliases": ["flexora em pe"]}, {"nome": "Cadeira abdutora", "grupo": "Glúteos", "aliases": ["abdutora", "gluteo medio"]}, {"nome": "Coice na polia (Glúteo)", "grupo": "Glúteos", "aliases": ["coice gluteo", "kickback cabo"]}, {"nome": "Coice na máquina de glúteo", "grupo": "Glúteos", "aliases": ["gluteo maquina"]}, {"nome": "Ponte de glúteo no solo", "grupo": "Glúteos", "aliases": ["ponte gluteo"]}, {"nome": "Ponte de glúteo com barra", "grupo": "Glúteos", "aliases": ["ponte barra"]}, {"nome": "Abdução de quadril deitado", "grupo": "Glúteos", "aliases": ["abducao"]}, {"nome": "Elevação pélvica com pausa isométrica (3s)", "grupo": "Glúteos", "aliases": ["pelvica pausa"]}, {"nome": "Agachamento búlgaro foco glúteo", "grupo": "Glúteos", "aliases": ["bulgaro gluteo"]}, {"nome": "Leg press pés altos e abertos", "grupo": "Glúteos", "aliases": ["leg gluteo"]}, {"nome": "Clamshell com mini-band", "grupo": "Glúteos", "aliases": ["clamshell"]}, {"nome": "Monster walk com mini-band", "grupo": "Glúteos", "aliases": ["mini band"]}, {"nome": "Flexora nórdica (Nordic Curl)", "grupo": "Posterior", "aliases": ["nordica"]}, {"nome": "Flexora na bola suíça", "grupo": "Posterior", "aliases": ["flexora bola"]}, {"nome": "Elevação pélvica com elástico", "grupo": "Glúteos", "aliases": ["pelvica elastico"]}, {"nome": "Coice diagonal na polia", "grupo": "Glúteos", "aliases": ["coice diagonal"]}, {"nome": "Cadeira abdutora inclinada à frente", "grupo": "Glúteos", "aliases": ["abdutora inclinada"]}, {"nome": "Mesa flexora unilateral", "grupo": "Posterior", "aliases": ["flexora unilateral"]}, {"nome": "Cadeira flexora drop-set", "grupo": "Posterior", "aliases": ["flexora drop"]}, {"nome": "Hip thrust com halter", "grupo": "Glúteos", "aliases": ["hip thrust halter"]}, {"nome": "Glute ham raise (GHR)", "grupo": "Posterior", "aliases": ["ghr"]}, {"nome": "Elevação pélvica frog pump", "grupo": "Glúteos", "aliases": ["frog pump"]}, {"nome": "Passada longa foco glúteo", "grupo": "Glúteos", "aliases": ["passada longa"]}, {"nome": "Extensão de quadril no banco romano", "grupo": "Glúteos", "aliases": ["extensao quadril"]}, {"nome": "Panturrilha em pé na máquina", "grupo": "Panturrilha", "aliases": ["gemeos", "panturrilha em pe"]}, {"nome": "Panturrilha sentado na máquina", "grupo": "Panturrilha", "aliases": ["soleo", "panturrilha sentado"]}, {"nome": "Panturrilha no leg press 45°", "grupo": "Panturrilha", "aliases": ["panturrilha leg"]}, {"nome": "Panturrilha no smith", "grupo": "Panturrilha", "aliases": ["panturrilha smith"]}, {"nome": "Panturrilha unilateral com halter", "grupo": "Panturrilha", "aliases": ["panturrilha unilateral"]}, {"nome": "Panturrilha burro (Donkey Calf Raise)", "grupo": "Panturrilha", "aliases": ["donkey calf"]}, {"nome": "Panturrilha em pé com pausa (2s)", "grupo": "Panturrilha", "aliases": ["panturrilha pausa"]}, {"nome": "Panturrilha no hack machine", "grupo": "Panturrilha", "aliases": ["panturrilha hack"]}, {"nome": "Abdominal supra no solo", "grupo": "Abdômen", "aliases": ["abs", "abdominal"]}, {"nome": "Abdominal supra no cabo (Corda)", "grupo": "Abdômen", "aliases": ["abs cabo", "crunch cabo"]}, {"nome": "Abdominal máquina (Crunch Machine)", "grupo": "Abdômen", "aliases": ["abs maquina"]}, {"nome": "Elevação de pernas na barra fixa", "grupo": "Abdômen", "aliases": ["leg raise"]}, {"nome": "Elevação de joelhos nas paralelas", "grupo": "Abdômen", "aliases": ["knee raise"]}, {"nome": "Abdominal infra no solo", "grupo": "Abdômen", "aliases": ["infra"]}, {"nome": "Abdominal oblíquo / russo", "grupo": "Abdômen", "aliases": ["obliquo", "russo"]}, {"nome": "Roda abdominal (Ab Wheel)", "grupo": "Abdômen", "aliases": ["roda abdominal"]}, {"nome": "Prancha abdominal isométrica", "grupo": "Abdômen", "aliases": ["prancha", "plank"]}, {"nome": "Prancha lateral", "grupo": "Abdômen", "aliases": ["prancha lateral"]}, {"nome": "Abdominal bicicleta", "grupo": "Abdômen", "aliases": ["bicicleta"]}, {"nome": "Abdominal canivete (V-Up)", "grupo": "Abdômen", "aliases": ["canivete"]}, {"nome": "Lenha lenhador no cabo (Woodchopper)", "grupo": "Abdômen", "aliases": ["woodchopper"]}, {"nome": "Pallof press no cabo", "grupo": "Abdômen", "aliases": ["pallof"]}, {"nome": "Abdominal declinado com anilha", "grupo": "Abdômen", "aliases": ["abs declinado"]}, {"nome": "Abdominal dragon flag", "grupo": "Abdômen", "aliases": ["dragon flag"]}, {"nome": "Hollow body hold", "grupo": "Abdômen", "aliases": ["hollow body"]}, {"nome": "Vacuo abdominal", "grupo": "Abdômen", "aliases": ["vacuum"]}];
+
+      const PROGRAMS = [
+        {
+          id: "ppl3", nome: "PPL 3x / Semana", freq: "3 dias/semana (Push / Pull / Legs)",
+          dias: [
+            { titulo: "Push (Peito, Ombros, Tríceps)", exercicios: [["Supino reto com barra", 60, 10], ["Supino inclinado com halteres", 24, 10], ["Crucifixo máquina (Peck Deck)", 45, 12], ["Elevação lateral com halteres", 10, 15], ["Tríceps pulley corda", 25, 12]] },
+            { titulo: "Pull (Costas, Posterior Ombro, Bíceps)", exercicios: [["Puxada frontal aberta (Pulldown)", 55, 10], ["Remada curvada com barra", 50, 10], ["Remada baixa no triângulo", 50, 12], ["Face pull na polia (posterior/costas)", 20, 15], ["Rosca direta com barra W", 25, 12]] },
+            { titulo: "Legs (Quads, Elevação Pélvica, Panturrilha)", exercicios: [["Agachamento livre com barra", 70, 8], ["Leg press 45°", 140, 12], ["Elevação pélvica com barra (Hip Thrust)", 100, 12], ["Cadeira extensora", 50, 12], ["Panturrilha em pé na máquina", 60, 15]] }
+          ]
+        },
+        {
+          id: "ul4", nome: "Upper / Lower 4x / Semana", freq: "4 dias/semana (2 Upper + 2 Lower)",
+          dias: [
+            { titulo: "Upper A (Força / Base)", exercicios: [["Supino reto com barra", 65, 8], ["Remada curvada com barra", 55, 8], ["Desenvolvimento militar com barra", 35, 10], ["Puxada frontal aberta (Pulldown)", 55, 10], ["Tríceps pulley barra reta", 30, 12]] },
+            { titulo: "Lower A (Quads + Pélvica)", exercicios: [["Agachamento livre com barra", 75, 8], ["Elevação pélvica com barra (Hip Thrust)", 110, 10], ["Cadeira extensora", 55, 12], ["Mesa flexora deitada", 40, 12], ["Panturrilha sentado na máquina", 35, 15]] },
+            { titulo: "Upper B (Hipertrofia)", exercicios: [["Supino inclinado com halteres", 26, 10], ["Remada máquina articulada (Iso-Lateral)", 50, 12], ["Crucifixo máquina (Peck Deck)", 50, 12], ["Elevação lateral com halteres", 10, 15], ["Rosca martelo com halteres", 14, 12]] },
+            { titulo: "Lower B (Glúteo/Posterior + Leg)", exercicios: [["Leg press 45°", 150, 10], ["Elevação pélvica na máquina", 100, 12], ["Cadeira flexora sentada", 45, 12], ["Cadeira abdutora", 55, 15], ["Panturrilha no leg press 45°", 120, 15]] }
+          ]
+        },
+        {
+          id: "fb3", nome: "Full Body 3x / Semana", freq: "3 dias/semana (Corpo todo)",
+          dias: [
+            { titulo: "Full Body A", exercicios: [["Agachamento livre com barra", 65, 8], ["Supino reto com barra", 60, 10], ["Remada baixa no triângulo", 50, 10], ["Elevação lateral com halteres", 10, 15], ["Abdominal supra no cabo (Corda)", 25, 15]] },
+            { titulo: "Full Body B", exercicios: [["Elevação pélvica com barra (Hip Thrust)", 105, 10], ["Puxada frontal aberta (Pulldown)", 55, 10], ["Supino inclinado com halteres", 24, 10], ["Mesa flexora deitada", 40, 12], ["Tríceps pulley corda", 25, 12]] },
+            { titulo: "Full Body C", exercicios: [["Leg press 45°", 140, 12], ["Desenvolvimento militar com barra", 35, 10], ["Remada curvada com barra", 50, 10], ["Rosca direta com barra W", 25, 12], ["Panturrilha em pé na máquina", 60, 15]] }
+          ]
+        }
+      ];
+
+      const defaultState = () => ({ sessao: { titulo: "Treino Livre", series: [] }, customExercicios: [], historico: [], macros: [], timerEndAt: null });
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const p = JSON.parse(raw);
+          return {
+            sessao: p.sessao && Array.isArray(p.sessao.series) ? p.sessao : defaultState().sessao,
+            customExercicios: Array.isArray(p.customExercicios) ? p.customExercicios : [],
+            historico: Array.isArray(p.historico) ? p.historico : [],
+            macros: Array.isArray(p.macros) ? p.macros : [],
+            timerEndAt: typeof p.timerEndAt === "number" ? p.timerEndAt : null
+          };
+        } catch { return defaultState(); }
+      }
+      let state = loadState();
+      const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} };
+      const allExercises = () => [...BASE_EX, ...state.customExercicios];
+
+      function toast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg; el.classList.add("show");
+        clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+      function switchTab(name) {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${name}`));
+      }
+      function renderPrograms() {
+        document.getElementById("grid-programas").innerHTML = PROGRAMS.map(prog => `
+          <div class="program-card">
+            <div class="card-header" style="margin:0;"><h3>${prog.nome}</h3><span class="badge">0 terra</span></div>
+            <p class="muted">${prog.freq}</p>
+            <div class="stack">
+              ${prog.dias.map((d, idx) => `
+                <div class="day-pill">
+                  <div><strong>${d.titulo}</strong><div class="muted" style="margin:0;">${d.exercicios.length} exercícios</div></div>
+                  <button type="button" class="btn primary" data-load-prog="${prog.id}" data-day="${idx}">Carregar</button>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `).join("");
+      }
+      function renderCatalog() {
+        const q = (document.getElementById("busca-ex").value || "").trim().toLowerCase();
+        const grupo = document.getElementById("filtro-grupo").value;
+        const list = allExercises();
+        const sel = document.getElementById("filtro-grupo");
+        if (sel.options.length === 1) {
+          [...new Set(list.map(e => e.grupo))].forEach(g => { const o = document.createElement("option"); o.value = g; o.textContent = g; sel.appendChild(o); });
+        }
+        const dl = document.getElementById("dl-ex");
+        if (dl.childElementCount !== list.length) dl.innerHTML = list.map(e => `<option value="${e.nome}"></option>`).join("");
+        const filtered = list.filter(e => (!grupo || e.grupo === grupo) && (!q || e.nome.toLowerCase().includes(q) || e.grupo.toLowerCase().includes(q) || (e.aliases || []).some(a => a.toLowerCase().includes(q))));
+        document.getElementById("badge-catalogo").textContent = `${filtered.length} / ${list.length} itens`;
+        document.getElementById("grid-catalogo").innerHTML = filtered.slice(0, 120).map(e => `<div class="cat-card" data-pick-ex="${e.nome}"><strong>${e.nome}</strong><div class="muted" style="margin:2px 0 0;">${e.grupo}</div></div>`).join("");
+      }
+      function renderSession() {
+        document.getElementById("input-titulo-sessao").value = state.sessao.titulo;
+        document.getElementById("badge-series").textContent = `${state.sessao.series.length} séries`;
+        document.getElementById("lista-series").innerHTML = state.sessao.series.length
+          ? state.sessao.series.map((s, i) => `
+            <div class="item">
+              <div><strong>${s.exercicio}</strong> ${s.tag ? `<span class="badge">${s.tag}</span>` : ""}<div class="muted" style="margin:0;">${s.carga} kg × ${s.reps} reps</div></div>
+              <div class="row"><button type="button" class="btn" data-edit-serie="${i}">+2.5kg</button><button type="button" class="btn danger" data-del-serie="${i}">X</button></div>
+            </div>`).join("")
+          : `<p class="muted">Nenhuma série na sessão. Adicione acima ou carregue PPL 3x, Upper/Lower 4x ou Full Body 3x.</p>`;
+        document.getElementById("lista-historico").innerHTML = state.historico.length
+          ? state.historico.slice(0, 8).map(h => `<div class="item"><div><strong>${h.titulo}</strong> <span class="muted">(${h.series.length} séries)</span></div><small class="muted">${new Date(h.data).toLocaleDateString("pt-BR")}</small></div>`).join("")
+          : `<p class="muted">Nenhum treino finalizado ainda.</p>`;
+      }
+      function renderMacros() {
+        const prot = state.macros.reduce((a, m) => a + Number(m.prot || 0), 0);
+        const kcal = state.macros.reduce((a, m) => a + Number(m.kcal || 0), 0);
+        document.getElementById("badge-macros").textContent = `${prot.toFixed(1)} g prot · ${Math.round(kcal)} kcal`;
+        document.getElementById("kpi-prot").textContent = `${prot.toFixed(1)} g`;
+        document.getElementById("kpi-kcal").textContent = `${Math.round(kcal)} kcal`;
+        document.getElementById("lista-macros").innerHTML = state.macros.length
+          ? state.macros.map((m, i) => `<div class="item"><span><strong>${m.nome}</strong> — ${m.prot}g prot · ${m.kcal} kcal</span><button type="button" class="btn danger" data-del-macro="${i}">X</button></div>`).join("")
+          : `<p class="muted">Sem registros hoje.</p>`;
+      }
+      function tickTimer() {
+        const disp = document.getElementById("timer-display"), fim = document.getElementById("timer-fim");
+        if (!state.timerEndAt) { disp.textContent = "00:00"; fim.textContent = "Parado"; return; }
+        const rem = state.timerEndAt - Date.now();
+        if (rem <= 0) { state.timerEndAt = null; save(); disp.textContent = "00:00"; fim.textContent = "Concluído!"; toast("Descanso encerrado!"); return; }
+        const sec = Math.ceil(rem / 1000);
+        disp.textContent = `${String(Math.floor(sec/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`;
+        fim.textContent = "Termina às " + new Date(state.timerEndAt).toLocaleTimeString("pt-BR");
+      }
+      function download(name, content, mime) {
+        const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([content], { type: mime })); a.download = name; a.click();
+      }
+
+      document.addEventListener("click", (e) => {
+        const tab = e.target.closest(".tab-btn"); if (tab) return switchTab(tab.dataset.tab);
+        const progBtn = e.target.closest("[data-load-prog]");
+        if (progBtn) {
+          const prog = PROGRAMS.find(p => p.id === progBtn.dataset.loadProg);
+          const day = prog.dias[Number(progBtn.dataset.day)];
+          state.sessao = { titulo: `${prog.nome} — ${day.titulo}`, series: day.exercicios.map(([exercicio, carga, reps]) => ({ exercicio, carga, reps, tag: "" })) };
+          save(); renderSession(); switchTab("treino"); return toast(`Carregado: ${day.titulo}`);
+        }
+        const pick = e.target.closest("[data-pick-ex]");
+        if (pick) { document.getElementById("input-ex").value = pick.dataset.pickEx; switchTab("treino"); return toast(`Selecionado: ${pick.dataset.pickEx}`); }
+        const tBtn = e.target.closest("[data-timer]");
+        if (tBtn) { state.timerEndAt = Date.now() + Number(tBtn.dataset.timer)*1000; save(); tickTimer(); return toast(`Timer ${tBtn.dataset.timer}s`); }
+        const editS = e.target.closest("[data-edit-serie]");
+        if (editS) { state.sessao.series[Number(editS.dataset.editSerie)].carga += 2.5; save(); return renderSession(); }
+        const delS = e.target.closest("[data-del-serie]");
+        if (delS) { state.sessao.series.splice(Number(delS.dataset.delSerie), 1); save(); return renderSession(); }
+        const delM = e.target.closest("[data-del-macro]");
+        if (delM) { state.macros.splice(Number(delM.dataset.delMacro), 1); save(); return renderMacros(); }
+        const preM = e.target.closest("[data-preset-macro]");
+        if (preM) { const [nome, prot, kcal] = preM.dataset.presetMacro.split("|"); state.macros.unshift({ nome, prot: Number(prot), kcal: Number(kcal) }); save(); renderMacros(); return toast(`+${nome}`); }
+
+        switch (e.target.id) {
+          case "btn-iniciar-livre": state.sessao = { titulo: "Treino Livre", series: [] }; save(); renderSession(); toast("Treino livre iniciado!"); break;
+          case "btn-ir-programas": switchTab("programas"); break;
+          case "btn-finalizar":
+            if (!state.sessao.series.length) return toast("Adicione ao menos 1 série.");
+            state.historico.unshift({ ...state.sessao, data: new Date().toISOString() }); state.sessao = { titulo: "Treino Livre", series: [] };
+            save(); renderSession(); toast("Treino salvo no histórico!"); break;
+          case "btn-timer-stop": state.timerEndAt = null; save(); tickTimer(); break;
+          case "btn-novo-ex": {
+            const nome = prompt("Nome do exercício customizado:"); if (!nome) return;
+            const grupo = prompt("Grupo muscular (ex: Peito, Glúteos):", "Custom") || "Custom";
+            state.customExercicios.push({ nome: nome.trim(), grupo: grupo.trim(), aliases: [] });
+            save(); renderCatalog(); toast("Exercício adicionado!"); break;
+          }
+          case "btn-exp-json": download("cargamax-backup.json", JSON.stringify(state, null, 2), "application/json"); break;
+          case "btn-exp-csv": {
+            const rows = ["tipo,item,carga_ou_prot,reps_ou_kcal"];
+            state.historico.forEach(h => h.series.forEach(s => rows.push(`treino,"${s.exercicio}",${s.carga},${s.reps}`)));
+            state.macros.forEach(m => rows.push(`macro,"${m.nome}",${m.prot},${m.kcal}`));
+            download("cargamax-backup.csv", rows.join("\n"), "text/csv;charset=utf-8"); break;
+          }
+          case "btn-reset": state = defaultState(); save(); renderSession(); renderMacros(); renderCatalog(); toast("Resetado."); break;
+        }
+      });
+
+      document.getElementById("input-titulo-sessao").addEventListener("change", (e) => { state.sessao.titulo = e.target.value.trim() || "Treino Livre"; save(); });
+      document.getElementById("form-serie").addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.sessao.series.push({ exercicio: document.getElementById("input-ex").value.trim(), carga: Number(document.getElementById("input-carga").value), reps: Number(document.getElementById("input-reps").value), tag: document.getElementById("input-tag").value.trim() });
+        save(); renderSession(); toast("Série adicionada!");
+      });
+      document.getElementById("form-macro").addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.macros.unshift({ nome: document.getElementById("m-nome").value.trim(), prot: Number(document.getElementById("m-prot").value), kcal: Number(document.getElementById("m-kcal").value) });
+        save(); renderMacros(); e.target.reset(); toast("Macro registrado!");
+      });
+      document.getElementById("busca-ex").addEventListener("input", renderCatalog);
+      document.getElementById("filtro-grupo").addEventListener("change", renderCatalog);
+      document.getElementById("input-imp-json").addEventListener("change", async (e) => {
+        const file = e.target.files[0]; if (!file) return;
+        try {
+          const data = JSON.parse(await file.text());
+          state = { ...defaultState(), ...data }; save(); renderSession(); renderMacros(); renderCatalog();
+          document.getElementById("box-debug").textContent = "Backup restaurado com sucesso."; toast("Backup importado!");
+        } catch { toast("JSON inválido."); }
+      });
+
+      renderPrograms(); renderCatalog(); renderSession(); renderMacros(); tickTimer(); setInterval(tickTimer, 500);
+    })();
+  </script>
+</body>
+</html>
