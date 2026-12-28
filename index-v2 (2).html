@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CargaMax — App Fitness Premium</title>
+  <style>
+    :root {
+      --bg: #090b0f;
+      --surface: #0f141c;
+      --surface-hover: #151c27;
+      --border: #1e2633;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --blue-soft: rgba(37, 99, 235, 0.14);
+      --blue-border: rgba(59, 130, 246, 0.35);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --danger: #ef4444;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Layout Principal */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    @media (min-width: 860px) {
+      .app-shell {
+        flex-direction: row;
+      }
+    }
+
+    /* Sidebar / Navegação */
+    .sidebar {
+      background-color: #0b0e14;
+      border-bottom: 1px solid var(--border);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 860px) {
+      .sidebar {
+        width: 268px;
+        flex-shrink: 0;
+        border-bottom: none;
+        border-right: 1px solid var(--border);
+        padding: 24px 18px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+      }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+    }
+
+    .brand-text {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .brand-text span {
+      color: #3b82f6;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    @media (min-width: 860px) {
+      .nav {
+        flex-direction: column;
+        overflow-x: visible;
+        padding-bottom: 0;
+        flex: 1;
+      }
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .nav-btn.active {
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+      color: #60a5fa;
+    }
+
+    /* Mini Timer na Sidebar */
+    .mini-timer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .mini-timer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .mini-timer-clock {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: #60a5fa;
+    }
+
+    .mini-timer-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Conteúdo */
+    .main {
+      flex: 1;
+      padding: 20px 16px 48px;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 860px) {
+      .main {
+        padding: 36px 32px 64px;
+      }
+    }
+
+    .page-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    .page-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .meta-pill strong {
+      color: #fff;
+    }
+
+    /* Grid & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    @media (min-width: 768px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: #60a5fa;
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-emerald {
+      color: #34d399;
+      background: var(--emerald-soft);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    /* Lista de Exercícios nos Cards */
+    .ex-list {
+      list-style: none;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ex-item {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(30, 38, 51, 0.65);
+    }
+
+    .ex-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .ex-sets {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: #60a5fa;
+      min-width: 34px;
+    }
+
+    /* Botões */
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-hover);
+    }
+
+    .btn-secondary {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #2b3648;
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #052e16;
+    }
+
+    .btn-emerald:hover {
+      background: #059669;
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+
+    .btn-danger-ghost {
+      background: transparent;
+      color: #94a3b8;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    .btn-danger-ghost:hover {
+      color: var(--danger);
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    /* Inputs */
+    .input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .input:focus {
+      border-color: var(--blue);
+    }
+
+    .input-sm {
+      width: 64px;
+      padding: 5px 8px;
+      font-size: 13px;
+      text-align: right;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Treino Ativo */
+    .serie-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+
+    .serie-row.done {
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+    }
+
+    /* Macros */
+    .macro-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .macro-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .macro-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      margin-top: 4px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--blue);
+      border-radius: 999px;
+    }
+
+    .macro-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* Destaque Treino Livre */
+    .free-workout-banner {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.16), rgba(16, 185, 129, 0.12));
+      border: 1px solid var(--blue-border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Utilitários */
+    .hidden {
+      display: none !important;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      color: #fff;
+      margin-bottom: 6px;
+      font-size: 18px;
+    }
+
+    .row-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 18px; }
+    .mb-3 { margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="64" height="64" rx="14" fill="#0F141C" stroke="#1E2633" stroke-width="2" />
+            <path d="M32 10L51 21V28.5L44 24.5L32 17.5L20 24.5V39.5L32 46.5L44 39.5V35.5L51 31.5V43L32 54L13 43V21L32 10Z" fill="#1E2633" />
+            <path d="M24 31L30 37L48 19" stroke="#2563EB" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div class="brand-text">Carga<span>Max</span></div>
+        </div>
+        <div class="brand-sub">App Fitness Premium</div>
+      </div>
+
+      <nav class="nav" id="navMenu">
+        <button class="nav-btn active" data-tab="divisoes">Treinos Recomendados</button>
+        <button class="nav-btn" data-tab="painel">Painel &amp; Treino</button>
+        <button class="nav-btn" data-tab="biblioteca">Biblioteca (100)</button>
+        <button class="nav-btn" data-tab="dieta">Dieta &amp; Macros</button>
+        <button class="nav-btn" data-tab="historico">Histórico</button>
+        <button class="nav-btn" data-tab="perfil">Meu Perfil &amp; Metas</button>
+      </nav>
+
+      <div class="mini-timer">
+        <div class="mini-timer-top">
+          <span>Cronômetro de Descanso</span>
+          <span class="mini-timer-clock" id="clockDisplay">01:30</span>
+        </div>
+        <div class="mini-timer-actions">
+          <button class="btn btn-primary btn-sm" id="btnToggleTimer">Iniciar</button>
+          <button class="btn btn-secondary btn-sm" id="btnResetTimer">Reset</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="main">
+      <!-- ABA: TREINOS RECOMENDADOS -->
+      <section id="tab-divisoes">
+        <div class="row-between">
+          <div>
+            <h1 class="page-title">Divisões de Treino Recomendadas</h1>
+            <p class="page-sub">Sua ficha Upper/Lower personalizada ou comece um treino livre do zero.</p>
+          </div>
+        </div>
+
+        <div class="free-workout-banner">
+          <div>
+            <div style="font-size:16px; font-weight:700; color:#fff;">Quer fazer outro treino hoje?</div>
+            <div style="font-size:13px; color:var(--text-muted); margin-top:2px;">Inicie um <strong>Treino Livre</strong> e adicione os exercícios, séries e cargas que quiser.</div>
+          </div>
+          <button class="btn btn-emerald" onclick="iniciarTreinoLivre()">+ Iniciar Treino Livre</button>
+        </div>
+
+        <div class="meta-pill"><strong>4</strong> Divisões Ativas · <strong>100</strong> Exercícios na Biblioteca</div>
+        <div class="grid-2" id="divisoesGrid"></div>
+      </section>
+
+      <!-- ABA: PAINEL & TREINO ATIVO -->
+      <section id="tab-painel" class="hidden">
+        <h1 class="page-title">Painel &amp; Treino Ativo</h1>
+        <p class="page-sub">Acompanhe suas séries, adicione exercícios livres, edite cargas e finalize para salvar no histórico.</p>
+        <div id="painelContent" class="mt-4"></div>
+      </section>
+
+      <!-- ABA: BIBLIOTECA (100 EXERCÍCIOS) -->
+      <section id="tab-biblioteca" class="hidden">
+        <h1 class="page-title">Biblioteca Principal (100 Exercícios)</h1>
+        <p class="page-sub">Busque rapidamente por nome ou grupo muscular. Clique em "+ Adicionar" para enviar direto ao treino ativo.</p>
+        <div class="row-between mt-4 mb-3">
+          <input type="text" class="input" id="searchExInput" placeholder="Buscar exercício..." style="max-width: 360px;" />
+          <select class="input" id="groupFilter" style="max-width: 200px;">
+            <option value="Todos">Todos os grupos</option>
+          </select>
+        </div>
+        <div class="grid-2" id="bibliotecaGrid" style="margin-top: 10px;"></div>
+      </section>
+
+      <!-- ABA: DIETA & MACROS -->
+      <section id="tab-dieta" class="hidden">
+        <h1 class="page-title">Dieta &amp; Macros de Hoje</h1>
+        <p class="page-sub">Registre suas refeições diárias e acompanhe suas metas.</p>
+        <div class="grid-4" id="macrosResumo"></div>
+
+        <div class="grid-2 mt-4">
+          <div class="card">
+            <h2 class="card-title mb-3">Registrar Refeição</h2>
+            <form id="mealForm" style="display: flex; flex-direction: column; gap: 10px;">
+              <input type="text" class="input" id="mealName" placeholder="Nome da refeição (ex.: Almoço)" required />
+              <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;">
+                <input type="number" class="input" id="mealKcal" placeholder="Calorias (kcal)" required />
+                <input type="number" class="input" id="mealP" placeholder="Proteína (g)" />
+                <input type="number" class="input" id="mealC" placeholder="Carboidratos (g)" />
+                <input type="number" class="input" id="mealG" placeholder="Gorduras (g)" />
+              </div>
+              <button type="submit" class="btn btn-primary mt-2">Adicionar refeição</button>
+            </form>
+          </div>
+
+          <div class="card" style="justify-content: flex-start;">
+            <h2 class="card-title mb-3">Registros de hoje</h2>
+            <div id="mealList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA: HISTÓRICO -->
+      <section id="tab-historico" class="hidden">
+        <h1 class="page-title">Histórico de Treinos</h1>
+        <p class="page-sub">Suas sessões finalizadas e volume total movimentado.</p>
+        <div id="historicoList" class="mt-4" style="display: flex; flex-direction: column; gap: 12px;"></div>
+      </section>
+
+      <!-- ABA: PERFIL & METAS -->
+      <section id="tab-perfil" class="hidden">
+        <h1 class="page-title">Meu Perfil &amp; Metas</h1>
+        <p class="page-sub">Suas metas ficam salvas automaticamente neste navegador.</p>
+        <div class="card mt-4" style="max-width: 560px;">
+          <form id="profileForm" style="display: flex; flex-direction: column; gap: 12px;">
+            <div>
+              <label style="font-size: 12px; color: var(--text-muted);">Nome</label>
+              <input type="text" class="input mt-2" id="profName" />
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
+              <div>
+                <label style="font-size: 12px; color: var(--text-muted);">Meta Calorias (kcal)</label>
+                <input type="number" class="input mt-2" id="profKcal" />
+              </div>
+              <div>
+                <label style="font-size: 12px; color: var(--text-muted);">Meta Proteína (g)</label>
+                <input type="number" class="input mt-2" id="profProt" />
+              </div>
+              <div>
+                <label style="font-size: 12px; color: var(--text-muted);">Meta Carboidratos (g)</label>
+                <input type="number" class="input mt-2" id="profCarb" />
+              </div>
+              <div>
+                <label style="font-size: 12px; color: var(--text-muted);">Meta Gorduras (g)</label>
+                <input type="number" class="input mt-2" id="profGord" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary mt-2">Salvar metas</button>
+            <div id="profMsg" style="font-size: 12px; color: var(--emerald);" class="hidden">Metas salvas com sucesso!</div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // ========= DADOS: FICHA DE TREINO (UPPER A, UPPER B, LOWER A, LOWER B) =========
+    const DIVISOES = [
+      {
+        id: 'upper-a',
+        nome: 'Upper A',
+        tag: 'Superiores',
+        exercicios: [
+          { nome: 'Supino reto com halteres (49)', series: 3, reps: 8, carga: 24 },
+          { nome: 'Supino inclinado com halteres (51)', series: 3, reps: 8, carga: 20 },
+          { nome: 'Puxada na frente com polia alta (61)', series: 3, reps: 8, carga: 55 },
+          { nome: 'Remada baixa (65)', series: 3, reps: 8, carga: 50 },
+          { nome: 'Elevação lateral (28)', series: 3, reps: 8, carga: 10 },
+          { nome: 'Rosca alternada (2)', series: 3, reps: 8, carga: 12 },
+          { nome: 'Tríceps testa (16)', series: 3, reps: 8, carga: 20 },
+          { nome: 'Abdominal (110)', series: 2, reps: 10, carga: 30 }
+        ]
+      },
+      {
+        id: 'upper-b',
+        nome: 'Upper B',
+        tag: 'Superiores',
+        exercicios: [
+          { nome: 'Puxada horizontal com barra (67)', series: 3, reps: 8, carga: 50 },
+          { nome: 'Remada baixa (65)', series: 3, reps: 8, carga: 50 },
+          { nome: 'Desenvolvimento halteres (26)', series: 3, reps: 8, carga: 18 },
+          { nome: 'Crucifixo invertido (40)', series: 3, reps: 8, carga: 35 },
+          { nome: 'Crucifixo inclinado com halteres (52)', series: 3, reps: 8, carga: 14 },
+          { nome: 'Rosca martelo (4)', series: 3, reps: 8, carga: 12 },
+          { nome: 'Tríceps francês (19)', series: 3, reps: 8, carga: 16 },
+          { nome: 'Abdominal (110)', series: 2, reps: 10, carga: 30 }
+        ]
+      },
+      {
+        id: 'lower-a',
+        nome: 'Lower A',
+        tag: 'Inferiores',
+        exercicios: [
+          { nome: 'Leg press (83)', series: 3, reps: 8, carga: 140 },
+          { nome: 'Cadeira extensora (85)', series: 3, reps: 8, carga: 50 },
+          { nome: 'Cadeira flexora (88)', series: 3, reps: 8, carga: 45 },
+          { nome: 'Cadeira adutora (91)', series: 3, reps: 8, carga: 50 },
+          { nome: 'Panturrilha sentado', series: 3, reps: 8, carga: 40 },
+          { nome: 'Panturrilha em pé (92)', series: 3, reps: 8, carga: 60 }
+        ]
+      },
+      {
+        id: 'lower-b',
+        nome: 'Lower B',
+        tag: 'Inferiores',
+        exercicios: [
+          { nome: 'Leg press (83)', series: 3, reps: 8, carga: 140 },
+          { nome: 'Stiff (82)', series: 3, reps: 8, carga: 50 },
+          { nome: 'Cadeira flexora (88)', series: 3, reps: 8, carga: 45 },
+          { nome: 'Cadeira abdutora (106)', series: 3, reps: 8, carga: 55 },
+          { nome: 'Panturrilha sentado', series: 3, reps: 8, carga: 40 },
+          { nome: 'Panturrilha em pé (92)', series: 3, reps: 8, carga: 60 }
+        ]
+      }
+    ];
+
+    // Biblioteca com 100 exercícios
+    const BIBLIOTECA = [
+      ['Elevação Pélvica na Barra', 'Glúteos'], ['Elevação Pélvica na Máquina', 'Glúteos'], ['Elevação Pélvica Unilateral', 'Glúteos'],
+      ['Cadeira Abdutora', 'Glúteos'], ['Glúteo no Cabo (Coice)', 'Glúteos'], ['Mesa Flexora', 'Posterior'],
+      ['Cadeira Flexora', 'Posterior'], ['Flexora em Pé Unilateral', 'Posterior'], ['Stiff', 'Posterior'],
+      ['Bom Dia no Smith', 'Posterior'], ['Step Up no Banco', 'Glúteos'], ['Abdução no Cabo', 'Glúteos'],
+      ['Cadeira Abdutora Inclinada', 'Glúteos'], ['Ponte Glútea com Isometria', 'Glúteos'], ['Flexora Nórdica Assistida', 'Posterior'],
+      ['Leg Press', 'Quadríceps'], ['Leg Press Horizontal', 'Quadríceps'], ['Agachamento Hack', 'Quadríceps'],
+      ['Agachamento no Smith', 'Quadríceps'], ['Agachamento Livre na Barra', 'Quadríceps'], ['Agachamento Búlgaro', 'Quadríceps'],
+      ['Agachamento Taça (Goblet)', 'Quadríceps'], ['Cadeira Extensora', 'Quadríceps'], ['Cadeira Extensora Unilateral', 'Quadríceps'],
+      ['Afundo no Smith', 'Quadríceps'], ['Passada com Halteres', 'Quadríceps'], ['Leg Press 45° Pés Baixos', 'Quadríceps'],
+      ['Agachamento Sissy na Máquina', 'Quadríceps'], ['Cadeira Adutora', 'Quadríceps'], ['Hack Invertido', 'Quadríceps'],
+      ['Supino Reto com Barra', 'Peito'], ['Supino Reto com Halteres', 'Peito'], ['Supino Inclinado com Halteres', 'Peito'],
+      ['Supino Inclinado na Máquina', 'Peito'], ['Supino Declinado na Máquina', 'Peito'], ['Crucifixo na Máquina (Peck Deck)', 'Peito'],
+      ['Crucifixo Inclinado com Halteres', 'Peito'], ['Crucifixo Inclinado no Cabo', 'Peito'], ['Crossover Polia Alta', 'Peito'],
+      ['Crossover Polia Média', 'Peito'], ['Crossover Polia Baixa', 'Peito'], ['Supino Articulado Reto', 'Peito'],
+      ['Supino no Smith', 'Peito'], ['Flexão de Braços Tradicional', 'Peito'], ['Mergulho nas Paralelas (Peito)', 'Peito'],
+      ['Puxada na Frente com Polia Alta', 'Costas'], ['Puxada Frontal Triângulo', 'Costas'], ['Puxada Supinada', 'Costas'],
+      ['Puxada Horizontal com Barra', 'Costas'], ['Remada Unilateral (Serrote)', 'Costas'], ['Remada Baixa', 'Costas'],
+      ['Remada Cavalinho na Máquina', 'Costas'], ['Remada Articulada Aberta', 'Costas'], ['Remada Articulada Neutra', 'Costas'],
+      ['Pulldown na Polia Alta', 'Costas'], ['Pullover com Halter', 'Costas'], ['Barra Fixa no Graviton', 'Costas'],
+      ['Remada Peito Apoiado Halteres', 'Costas'], ['Face Pull na Corda', 'Costas'], ['Encolhimento com Halteres', 'Costas'],
+      ['Desenvolvimento Halteres', 'Ombros'], ['Desenvolvimento na Máquina', 'Ombros'], ['Desenvolvimento Arnold', 'Ombros'],
+      ['Elevação Lateral', 'Ombros'], ['Elevação Lateral na Polia', 'Ombros'], ['Elevação Lateral na Máquina', 'Ombros'],
+      ['Elevação Frontal com Halteres', 'Ombros'], ['Elevação Frontal na Corda', 'Ombros'], ['Crucifixo Invertido', 'Ombros'],
+      ['Crucifixo Inverso com Halteres', 'Ombros'], ['Remada Alta na Polia', 'Ombros'], ['Desenvolvimento no Smith', 'Ombros'],
+      ['Rosca Direta na Barra W', 'Bíceps'], ['Rosca Alternada', 'Bíceps'], ['Rosca Martelo', 'Bíceps'],
+      ['Rosca Scott na Máquina', 'Bíceps'], ['Rosca Scott com Barra W', 'Bíceps'], ['Rosca Inclinada Banco 45°', 'Bíceps'],
+      ['Rosca na Polia Baixa Barra Reta', 'Bíceps'], ['Rosca Martelo na Corda', 'Bíceps'], ['Rosca Concentrada', 'Bíceps'],
+      ['Rosca Spider', 'Bíceps'], ['Tríceps Pulley Corda', 'Tríceps'], ['Tríceps Pulley Barra V', 'Tríceps'],
+      ['Tríceps Testa', 'Tríceps'], ['Tríceps Francês', 'Tríceps'], ['Tríceps Francês na Corda', 'Tríceps'],
+      ['Tríceps Coice na Polia', 'Tríceps'], ['Tríceps na Máquina', 'Tríceps'], ['Mergulho no Banco', 'Tríceps'],
+      ['Supino Fechado no Smith', 'Tríceps'], ['Tríceps Unilateral na Polia', 'Tríceps'], ['Panturrilha em Pé', 'Panturrilha'],
+      ['Panturrilha Sentado', 'Panturrilha'], ['Panturrilha no Leg Press 45°', 'Panturrilha'], ['Abdominal Supra na Polia', 'Core'],
+      ['Abdominal Infra na Paralela', 'Core'], ['Prancha Isométrica', 'Core'], ['Abdominal', 'Core'], ['Giro Russo com Anilha', 'Core']
+    ].map(([nome, grupo], i) => ({ id: i + 1, nome, grupo }));
+
+    // ========= ESTADO & PERSISTÊNCIA =========
+    const load = (k, def) => {
+      try {
+        const v = localStorage.getItem(k);
+        return v ? JSON.parse(v) : def;
+      } catch { return def; }
+    };
+
+    let state = {
+      tab: 'divisoes',
+      treinoAtivo: load('cm_treino_ativo', null),
+      historico: load('cm_historico', []),
+      refeicoes: load('cm_refeicoes', []),
+      perfil: load('cm_perfil', {
+        nome: 'Atleta CargaMax',
+        metaKcal: 2400,
+        metaProt: 170,
+        metaCarb: 260,
+        metaGord: 70
+      })
+    };
+
+    function save() {
+      localStorage.setItem('cm_treino_ativo', JSON.stringify(state.treinoAtivo));
+      localStorage.setItem('cm_historico', JSON.stringify(state.historico));
+      localStorage.setItem('cm_refeicoes', JSON.stringify(state.refeicoes));
+      localStorage.setItem('cm_perfil', JSON.stringify(state.perfil));
+    }
+
+    // ========= NAVEGAÇÃO =========
+    function switchTab(tab) {
+      state.tab = tab;
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      document.querySelectorAll('main > section').forEach(sec => {
+        sec.classList.toggle('hidden', sec.id !== 'tab-' + tab);
+      });
+      renderAll();
+    }
+
+    document.getElementById('navMenu').addEventListener('click', (e) => {
+      const btn = e.target.closest('.nav-btn');
+      if (btn) switchTab(btn.dataset.tab);
+    });
+
+    // ========= CRONÔMETRO 01:30 =========
+    let timerSeconds = 90;
+    let timerInterval = null;
+
+    function updateClock() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('clockDisplay').textContent = `${m}:${s}`;
+    }
+
+    document.getElementById('btnToggleTimer').addEventListener('click', function () {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        this.textContent = 'Iniciar';
+      } else {
+        this.textContent = 'Pausar';
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateClock();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            document.getElementById('btnToggleTimer').textContent = 'Iniciar';
+          }
+        }, 1000);
+      }
+    });
+
+    document.getElementById('btnResetTimer').addEventListener('click', () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerSeconds = 90;
+      document.getElementById('btnToggleTimer').textContent = 'Iniciar';
+      updateClock();
+    });
+
+    // ========= RENDER: DIVISÕES =========
+    function renderDivisoes() {
+      const grid = document.getElementById('divisoesGrid');
+      grid.innerHTML = DIVISOES.map(div => `
+        <div class="card">
+          <div>
+            <div class="card-header">
+              <div class="card-title">${div.nome}</div>
+              <span class="badge">${div.tag}</span>
+            </div>
+            <ul class="ex-list">
+              ${div.exercicios.map(ex => `
+                <li class="ex-item">
+                  <span class="ex-sets">${ex.series}x${ex.reps}</span>
+                  <span>${ex.nome}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+          <button class="btn btn-primary" onclick="iniciarDivisao('${div.id}')">Iniciar treino</button>
+        </div>
+      `).join('');
+    }
+
+    window.iniciarDivisao = function(id) {
+      const div = DIVISOES.find(d => d.id === id);
+      if (!div) return;
+      state.treinoAtivo = {
+        nome: div.nome,
+        tipo: 'divisao',
+        iniciadoEm: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+        exercicios: div.exercicios.map((ex, i) => ({
+          id: Date.now() + i,
+          nome: ex.nome,
+          series: Array.from({ length: ex.series }, (_, s) => ({
+            n: s + 1,
+            reps: ex.reps,
+            carga: ex.carga,
+            feita: false
+          }))
+        }))
+      };
+      save();
+      switchTab('painel');
+    };
+
+    window.iniciarTreinoLivre = function() {
+      state.treinoAtivo = {
+        nome: 'Treino Livre',
+        tipo: 'livre',
+        iniciadoEm: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+        exercicios: []
+      };
+      save();
+      switchTab('painel');
+    };
+
+    window.addExercicioAoTreino = function(nomeEx, seriesQtd = 3, repsQtd = 10, cargaQtd = 0) {
+      const nomeLimpo = (nomeEx || '').trim();
+      if (!nomeLimpo) return;
+      if (!state.treinoAtivo) {
+        state.treinoAtivo = {
+          nome: 'Treino Livre',
+          tipo: 'livre',
+          iniciadoEm: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+          exercicios: []
+        };
+      }
+      state.treinoAtivo.exercicios.push({
+        id: Date.now() + Math.floor(Math.random() * 1000),
+        nome: nomeLimpo,
+        series: Array.from({ length: Math.max(1, Number(seriesQtd) || 3) }, (_, s) => ({
+          n: s + 1,
+          reps: Number(repsQtd) || 10,
+          carga: Number(cargaQtd) || 0,
+          feita: false
+        }))
+      });
+      save();
+      switchTab('painel');
+    };
+
+    // ========= RENDER: PAINEL & TREINO ATIVO =========
+    function calcVolume() {
+      if (!state.treinoAtivo) return 0;
+      return state.treinoAtivo.exercicios.reduce((acc, ex) =>
+        acc + ex.series.reduce((sAcc, s) => s.feita ? sAcc + (Number(s.carga) * Number(s.reps)) : sAcc, 0), 0
+      );
+    }
+
+    function renderPainel() {
+      const el = document.getElementById('painelContent');
+      if (!state.treinoAtivo) {
+        el.innerHTML = `
+          <div class="card empty-state">
+            <h3>Nenhum treino ativo</h3>
+            <p class="mt-2">Escolha Upper A, Upper B, Lower A, Lower B ou inicie um <strong>Treino Livre</strong> para montar na hora.</p>
+            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:18px;">
+              <button class="btn btn-primary" style="width:auto;" onclick="switchTab('divisoes')">
+                Escolher divisão
+              </button>
+              <button class="btn btn-emerald" onclick="iniciarTreinoLivre()">
+                + Iniciar Treino Livre
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const vol = calcVolume();
+      const optionsHtml = BIBLIOTECA.map(e => `<option value="${e.nome}"></option>`).join('');
+
+      el.innerHTML = `
+        <div class="card mb-3">
+          <div class="row-between">
+            <div>
+              <span class="badge badge-emerald">Em andamento · ${state.treinoAtivo.iniciadoEm}</span>
+              <div style="margin-top:8px;">
+                <input
+                  type="text"
+                  class="input"
+                  style="font-size:18px; font-weight:700; padding:6px 10px; max-width:260px;"
+                  value="${state.treinoAtivo.nome}"
+                  onchange="updateNomeTreino(this.value)"
+                  title="Editar nome do treino"
+                />
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+              <div style="text-align:right;">
+                <div style="font-size:11px; color:var(--text-muted);">Volume concluído</div>
+                <div style="font-size:18px; font-weight:800; color:#60a5fa;">${vol.toLocaleString('pt-BR')} kg</div>
+              </div>
+              <button class="btn btn-emerald btn-sm" onclick="finalizarTreino()">Finalizar treino</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Adicionar Exercício ao Treino Atual / Livre -->
+        <div class="card mb-3">
+          <div class="card-title" style="font-size:15px; margin-bottom:10px;">+ Adicionar Exercício ao Treino</div>
+          <form onsubmit="handleAddExForm(event)" style="display:grid; grid-template-columns: 1fr 78px 78px auto; gap:8px; align-items:center;">
+            <input type="text" class="input" id="customExName" list="listaExercicios" placeholder="Digite ou escolha da biblioteca..." required />
+            <datalist id="listaExercicios">${optionsHtml}</datalist>
+            <input type="number" class="input" id="customExSeries" placeholder="Séries" value="3" min="1" max="20" title="Séries" />
+            <input type="number" class="input" id="customExReps" placeholder="Reps" value="10" min="1" max="100" title="Repetições" />
+            <button type="submit" class="btn btn-primary btn-sm" style="width:auto; height:40px;">Adicionar</button>
+          </form>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          ${state.treinoAtivo.exercicios.length === 0 ? `
+            <div class="card empty-state" style="padding:28px 16px;">
+              <p>Seu treino livre está vazio. Adicione um exercício acima ou escolha na aba <strong>Biblioteca (100)</strong>.</p>
+            </div>
+          ` : state.treinoAtivo.exercicios.map((ex, exIdx) => `
+            <div class="card">
+              <div class="row-between">
+                <div class="card-title" style="font-size:15px;">${ex.nome}</div>
+                <div style="display:flex; gap:6px;">
+                  <button class="btn btn-secondary btn-sm" onclick="addSerie(${exIdx})">+ Série</button>
+                  <button class="btn btn-danger-ghost" onclick="removeExercicio(${exIdx})">Remover</button>
+                </div>
+              </div>
+              ${ex.series.map((s, sIdx) => `
+                <div class="serie-row ${s.feita ? 'done' : ''}">
+                  <div style="display:flex; align-items:center; gap:6px;">
+                    <strong>#${s.n}</strong>
+                    <input type="number" class="input input-sm" style="width:54px;" value="${s.reps}" onchange="updateReps(${exIdx}, ${sIdx}, this.value)" />
+                    <span style="font-size:12px; color:var(--text-muted);">reps</span>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <input type="number" class="input input-sm" value="${s.carga}" onchange="updateCarga(${exIdx}, ${sIdx}, this.value)" />
+                    <span style="font-size:12px; color:var(--text-muted);">kg</span>
+                    <button class="btn btn-sm ${s.feita ? 'btn-primary' : 'btn-secondary'}" style="width:auto;" onclick="toggleSerie(${exIdx}, ${sIdx})">
+                      ${s.feita ? 'Feita' : 'Marcar'}
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    window.updateNomeTreino = function(val) {
+      if (!state.treinoAtivo) return;
+      state.treinoAtivo.nome = val.trim() || 'Treino Livre';
+      save();
+    };
+
+    window.handleAddExForm = function(e) {
+      e.preventDefault();
+      const nome = document.getElementById('customExName').value;
+      const series = document.getElementById('customExSeries').value;
+      const reps = document.getElementById('customExReps').value;
+      window.addExercicioAoTreino(nome, series, reps, 0);
+    };
+
+    window.addSerie = function(exIdx) {
+      const ex = state.treinoAtivo.exercicios[exIdx];
+      const last = ex.series[ex.series.length - 1] || { reps: 10, carga: 0 };
+      ex.series.push({
+        n: ex.series.length + 1,
+        reps: last.reps,
+        carga: last.carga,
+        feita: false
+      });
+      save();
+      renderPainel();
+    };
+
+    window.removeExercicio = function(exIdx) {
+      state.treinoAtivo.exercicios.splice(exIdx, 1);
+      save();
+      renderPainel();
+    };
+
+    window.toggleSerie = function(exIdx, sIdx) {
+      const s = state.treinoAtivo.exercicios[exIdx].series[sIdx];
+      s.feita = !s.feita;
+      save();
+      renderPainel();
+    };
+
+    window.updateCarga = function(exIdx, sIdx, val) {
+      state.treinoAtivo.exercicios[exIdx].series[sIdx].carga = Number(val) || 0;
+      save();
+      renderPainel();
+    };
+
+    window.updateReps = function(exIdx, sIdx, val) {
+      state.treinoAtivo.exercicios[exIdx].series[sIdx].reps = Math.max(1, Number(val) || 1);
+      save();
+      renderPainel();
+    };
+
+    window.finalizarTreino = function() {
+      if (!state.treinoAtivo) return;
+      const feitas = state.treinoAtivo.exercicios.reduce((a, ex) => a + ex.series.filter(s => s.feita).length, 0);
+      state.historico.unshift({
+        id: Date.now(),
+        nome: state.treinoAtivo.nome,
+        data: new Date().toLocaleDateString('pt-BR'),
+        volume: calcVolume(),
+        series: feitas
+      });
+      state.treinoAtivo = null;
+      save();
+      switchTab('historico');
+    };
+
+    // ========= RENDER: BIBLIOTECA =========
+    const groupSelect = document.getElementById('groupFilter');
+    [...new Set(BIBLIOTECA.map(e => e.grupo))].forEach(g => {
+      const opt = document.createElement('option');
+      opt.value = g;
+      opt.textContent = g;
+      groupSelect.appendChild(opt);
+    });
+
+    function renderBiblioteca() {
+      const q = document.getElementById('searchExInput').value.toLowerCase();
+      const g = groupSelect.value;
+      const filtered = BIBLIOTECA.filter(e =>
+        (g === 'Todos' || e.grupo === g) && e.nome.toLowerCase().includes(q)
+      );
+      document.getElementById('bibliotecaGrid').innerHTML = filtered.map(e => `
+        <div class="card" style="padding:14px 16px; flex-direction:row; align-items:center; gap:10px;">
+          <div style="flex:1;">
+            <div style="font-size:14px; font-weight:600; color:#fff;">${e.nome}</div>
+            <div style="font-size:12px; color:var(--text-muted);">${e.grupo} · #${String(e.id).padStart(3, '0')}</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="addExercicioAoTreino('${e.nome.replace(/'/g, "\'")}', 3, 10, 0)">
+            + Treino
+          </button>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('searchExInput').addEventListener('input', renderBiblioteca);
+    groupSelect.addEventListener('change', renderBiblioteca);
+
+    // ========= RENDER: DIETA & MACROS =========
+    function renderDieta() {
+      const tot = state.refeicoes.reduce((a, r) => ({
+        kcal: a.kcal + Number(r.kcal || 0),
+        p: a.p + Number(r.p || 0),
+        c: a.c + Number(r.c || 0),
+        g: a.g + Number(r.g || 0)
+      }), { kcal: 0, p: 0, c: 0, g: 0 });
+
+      const cards = [
+        ['Calorias', `${tot.kcal} kcal`, tot.kcal / state.perfil.metaKcal, `${state.perfil.metaKcal} kcal`],
+        ['Proteína', `${tot.p}g`, tot.p / state.perfil.metaProt, `${state.perfil.metaProt}g`],
+        ['Carboidratos', `${tot.c}g`, tot.c / state.perfil.metaCarb, `${state.perfil.metaCarb}g`],
+        ['Gorduras', `${tot.g}g`, tot.g / state.perfil.metaGord, `${state.perfil.metaGord}g`]
+      ];
+
+      document.getElementById('macrosResumo').innerHTML = cards.map(([label, val, ratio, meta]) => `
+        <div class="macro-card">
+          <div class="macro-label">${label}</div>
+          <div class="macro-val">${val}</div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${Math.min(100, Math.round((ratio || 0) * 100))}%"></div>
+          </div>
+          <div class="macro-meta">Meta: ${meta}</div>
+        </div>
+      `).join('');
+
+      const list = document.getElementById('mealList');
+      if (state.refeicoes.length === 0) {
+        list.innerHTML = `<div class="empty-state" style="padding:24px 0;"><p>Nenhuma refeição registrada hoje.</p></div>`;
+      } else {
+        list.innerHTML = state.refeicoes.map(r => `
+          <div class="serie-row">
+            <div>
+              <div style="font-weight:600; color:#fff;">${r.nome}</div>
+              <div style="font-size:11px; color:var(--text-muted);">${r.kcal} kcal · P ${r.p}g · C ${r.c}g · G ${r.g}g</div>
+            </div>
+            <button class="btn btn-danger-ghost" onclick="removeMeal(${r.id})">Remover</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    document.getElementById('mealForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.refeicoes.unshift({
+        id: Date.now(),
+        nome: document.getElementById('mealName').value.trim(),
+        kcal: Number(document.getElementById('mealKcal').value) || 0,
+        p: Number(document.getElementById('mealP').value) || 0,
+        c: Number(document.getElementById('mealC').value) || 0,
+        g: Number(document.getElementById('mealG').value) || 0
+      });
+      e.target.reset();
+      save();
+      renderDieta();
+    });
+
+    window.removeMeal = function(id) {
+      state.refeicoes = state.refeicoes.filter(r => r.id !== id);
+      save();
+      renderDieta();
+    };
+
+    // ========= RENDER: HISTÓRICO =========
+    function renderHistorico() {
+      const el = document.getElementById('historicoList');
+      if (state.historico.length === 0) {
+        el.innerHTML = `<div class="card empty-state"><h3>Nenhum treino finalizado</h3><p class="mt-2">Finalize uma sessão no Painel para registrar seu histórico.</p></div>`;
+        return;
+      }
+      el.innerHTML = state.historico.map(h => `
+        <div class="card">
+          <div class="row-between">
+            <div>
+              <div style="font-weight:700; color:#fff;">${h.nome}</div>
+              <div style="font-size:12px; color:var(--text-muted);">${h.data} · ${h.series} séries concluídas</div>
+            </div>
+            <div style="font-size:18px; font-weight:800; color:#60a5fa;">${h.volume.toLocaleString('pt-BR')} kg</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ========= RENDER: PERFIL =========
+    function renderPerfil() {
+      document.getElementById('profName').value = state.perfil.nome;
+      document.getElementById('profKcal').value = state.perfil.metaKcal;
+      document.getElementById('profProt').value = state.perfil.metaProt;
+      document.getElementById('profCarb').value = state.perfil.metaCarb;
+      document.getElementById('profGord').value = state.perfil.metaGord;
+    }
+
+    document.getElementById('profileForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.perfil = {
+        nome: document.getElementById('profName').value.trim() || 'Atleta CargaMax',
+        metaKcal: Number(document.getElementById('profKcal').value) || 2400,
+        metaProt: Number(document.getElementById('profProt').value) || 170,
+        metaCarb: Number(document.getElementById('profCarb').value) || 260,
+        metaGord: Number(document.getElementById('profGord').value) || 70
+      };
+      save();
+      const msg = document.getElementById('profMsg');
+      msg.classList.remove('hidden');
+      setTimeout(() => msg.classList.add('hidden'), 2500);
+      renderDieta();
+    });
+
+    function renderAll() {
+      renderDivisoes();
+      renderPainel();
+      renderBiblioteca();
+      renderDieta();
+      renderHistorico();
+      renderPerfil();
+    }
+
+    updateClock();
+    renderAll();
+  </script>
+</body>
+</html>
