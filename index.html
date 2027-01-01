@@ -129,8 +129,6 @@ nav .dot{position:absolute;top:10px;right:calc(50% - 20px);width:9px;height:9px;
 .livre-card{background:linear-gradient(135deg,rgba(47,123,255,.22),var(--card) 55%);
   border:1px solid rgba(47,123,255,.55)}
 .nota{color:#8db8ff;font-size:.85rem;margin-top:8px;line-height:1.45}
-.picker-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
-.picker-item:first-child{border-top:0}
 /* ===== Login ===== */
 #login{position:fixed;inset:0;z-index:100;background:
   radial-gradient(120% 70% at 50% -10%,rgba(47,123,255,.28),transparent 60%),var(--bg);
@@ -209,6 +207,165 @@ nav .dot{position:absolute;top:10px;right:calc(50% - 20px);width:9px;height:9px;
 .stat-cards div{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:13px}
 .stat-cards b{display:block;font-size:1.25rem}.stat-cards span{font-size:.78rem;color:var(--muted)}
 .medida-var{color:#8db8ff;font-weight:700}
+
+/* ===== Interface simples (divulgação progressiva) ===== */
+:root{--workout-h:0px}
+h1{font-size:1.75rem;letter-spacing:-.02em}
+h2{font-size:1.2rem}
+.view>p.sub,.sub{color:var(--muted);font-size:1rem;margin:4px 0 18px}
+.card{padding:18px;border-radius:18px}
+.btn{min-height:52px;font-size:1rem}
+input,select{min-height:52px;font-size:1.05rem}
+label{font-size:.9rem}
+.hero-card{background:linear-gradient(135deg,rgba(47,123,255,.30),var(--card) 60%);
+  border:1px solid rgba(47,123,255,.65);padding:20px}
+.hero-card h2{font-size:1.45rem;margin:0 0 4px}
+.hero-card .btn{min-height:60px;font-size:1.1rem;margin-top:14px}
+.dica{border:1px solid rgba(47,123,255,.5);background:rgba(47,123,255,.10)}
+.dica ol{margin:10px 0 14px;padding-left:22px;line-height:1.9;font-size:1.02rem}
+details.secao{background:var(--card);border:1px solid var(--line);border-radius:18px;
+  margin-bottom:14px;overflow:hidden}
+details.secao>summary{list-style:none;cursor:pointer;min-height:60px;padding:16px 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font-size:1.15rem;font-weight:800}
+details.secao>summary::-webkit-details-marker{display:none}
+details.secao>summary::after{content:"›";font-size:1.6rem;color:var(--muted);
+  transition:transform .15s;line-height:1}
+details.secao[open]>summary::after{transform:rotate(90deg)}
+details.secao .secao-corpo{padding:0 18px 18px}
+details.secao .card{border:0;padding:0;margin:0;background:transparent}
+details.ver-ex{margin-top:10px}
+details.ver-ex>summary{list-style:none;cursor:pointer;min-height:48px;display:flex;
+  align-items:center;color:#8db8ff;font-weight:700}
+details.ver-ex>summary::-webkit-details-marker{display:none}
+.div-card h3{font-size:1.3rem}
+.div-meta{color:var(--muted);font-size:.98rem;margin-top:5px;line-height:1.5}
+.div-card .btn{min-height:58px;font-size:1.08rem;margin-top:14px}
+.chip{min-height:48px;font-size:.98rem}
+.ex-nome{font-size:1.25rem;line-height:1.25}
+.dots-btn{width:52px;height:52px;flex:0 0 auto;border-radius:14px;font-size:1.5rem;
+  font-weight:800;background:var(--card2);border:1px solid var(--line);color:var(--muted)}
+.dots-btn.on{background:var(--blue);color:#fff;border-color:transparent}
+.ghost{border:0;background:transparent;padding:6px 0 0;color:var(--muted);font-size:.95rem}
+.set{grid-template-columns:46px minmax(0,1fr) minmax(0,1fr) 58px;gap:10px;padding:10px 0}
+.set .num{width:44px;height:44px;font-size:1.02rem}
+.check{width:58px;height:58px;border-radius:16px}
+.field-labels{grid-template-columns:46px minmax(0,1fr) minmax(0,1fr) 58px;gap:10px;font-size:.85rem}
+/* Stepper flutuante: os botões −/+ aparecem acima do campo focado,
+   fora do fluxo do layout. Assim o campo nunca achata, o número fica
+   sempre legível e as colunas Série/Carga/Reps/check não desalinham. */
+.stepper{position:relative;min-width:0}
+.stepper input{width:100%;min-width:56px;font-size:1.2rem;font-weight:700;min-height:56px;color:var(--text)}
+/* Valor fantasma (última vez / sugestão da ficha): apagado, só vira
+   número forte quando a pessoa digita ou usa o stepper. */
+.stepper input::placeholder{color:rgba(147,161,181,.48);opacity:1;font-weight:600}
+.stepper button{position:absolute;bottom:calc(100% + 8px);z-index:6;
+  width:52px;min-width:52px;min-height:52px;padding:0;border-radius:14px;
+  background:#1b2433;border:1px solid rgba(47,123,255,.65);color:#fff;
+  font-size:1.35rem;line-height:1;box-shadow:0 10px 24px rgba(0,0,0,.5);
+  opacity:0;pointer-events:none;transform:translateY(4px) scale(.96);
+  transition:opacity .15s,transform .15s}
+.stepper button:first-child{right:calc(50% + 4px)}
+.stepper button:last-child{left:calc(50% + 4px)}
+.stepper:focus-within button{opacity:1;pointer-events:auto;transform:none}
+.stepper button:active{background:var(--blue)}
+.set-tag{display:inline-block;margin:0 0 8px 56px;color:#8db8ff;font-size:.85rem;font-weight:700}
+.avancado{margin-top:14px;padding:16px;border-radius:16px;background:#0b0f16;
+  border:1px solid var(--line)}
+.avancado h4{margin:0 0 6px;font-size:1rem}
+.avancado .tool-btn{min-height:52px;font-size:.95rem;padding:12px 14px}
+.avancado .ex-tools{margin-top:14px}
+.serie-opcoes{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:10px 0;border-top:1px solid var(--line)}
+.serie-opcoes:first-of-type{border-top:0}
+.serie-opcoes b{min-width:64px}
+.serie-opcoes .tool-btn{min-height:48px}
+.rpe-panel{padding:6px 0 10px}
+.rpe-panel button{min-width:52px;min-height:52px}
+.add-serie{width:100%;min-height:54px;margin-top:8px;border:1.5px dashed var(--line);
+  border-radius:14px;color:#8db8ff;font-weight:800;font-size:1rem;background:transparent}
+#workoutbar{position:fixed;left:0;right:0;z-index:28;display:none;
+  bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px));
+  background:rgba(13,18,27,.97);border-top:1px solid var(--line)}
+#workoutbar.show{display:block}
+#workoutbar .inner{max-width:720px;margin:0 auto;padding:10px 16px;
+  display:flex;align-items:center;gap:14px}
+#workoutbar .prog{flex:1;min-width:0}
+#workoutbar .prog b{font-size:.95rem}
+#workoutbar .progress{margin-top:6px}
+#workoutbar .btn{min-height:58px;padding:12px 22px;font-size:1.05rem;flex:0 0 auto}
+body.com-workoutbar{--workout-h:82px}
+body.com-workoutbar #timerbar{bottom:calc(var(--nav-h) + var(--workout-h) + env(safe-area-inset-bottom,0px))}
+main{padding-bottom:calc(var(--nav-h) + var(--timer-h) + var(--workout-h) + 28px + env(safe-area-inset-bottom,0px))}
+nav button{font-size:.82rem;gap:4px}
+nav button svg{width:27px;height:27px}
+nav button.on{color:#fff;background:rgba(47,123,255,.16)}
+.macros b{font-size:1.5rem}
+.macros span{font-size:.82rem}
+.macros div{padding:16px 4px}
+.quick-btn{width:100%;text-align:left}
+#ref-rapidas .card{padding:14px 16px}
+#ref-rapidas .btn{min-height:56px;padding:12px 18px}
+.empty .big{font-size:1.4rem;font-weight:800;color:var(--text)}
+@media(max-width:380px){.set{grid-template-columns:42px minmax(0,1fr) minmax(0,1fr) 54px;gap:7px}
+ .field-labels{grid-template-columns:42px minmax(0,1fr) minmax(0,1fr) 54px;gap:7px}.check{width:54px;height:54px}}
+
+/* ===== Tela de adicionar exercício ===== */
+body.seletor-aberto{overflow:hidden}
+.add-exercise-btn{min-height:64px;font-size:1.12rem;border-radius:16px}
+.add-exercise-help{color:var(--muted);font-size:.95rem;line-height:1.45;margin-top:9px;text-align:center}
+.exercise-screen{position:fixed;inset:0;height:100dvh;z-index:45;background:var(--bg);display:none}
+.exercise-screen.show{display:block}
+.exercise-screen-inner{width:100%;max-width:720px;height:100%;margin:0 auto;display:flex;
+  flex-direction:column;background:var(--bg)}
+@media(min-width:760px){.exercise-screen-inner{border-left:1px solid var(--line);
+  border-right:1px solid var(--line)}}
+.exercise-screen-head{display:flex;align-items:center;gap:12px;padding:
+  calc(14px + env(safe-area-inset-top,0px)) 16px 12px;border-bottom:1px solid var(--line);
+  background:rgba(7,9,13,.97)}
+.exercise-screen-head h1{font-size:1.45rem}
+.exercise-screen-head p{color:var(--muted);font-size:.95rem;line-height:1.4;margin-top:3px}
+.picker-back{min-height:52px;padding:12px 16px;border-radius:14px;background:var(--card2);
+  border:1px solid var(--line);font-weight:800;flex:0 0 auto}
+.exercise-screen-controls{padding:14px 16px 4px;border-bottom:1px solid var(--line);
+  background:var(--bg)}
+.exercise-screen-controls input{min-height:56px;font-size:1.08rem}
+.exercise-screen-controls .chips{margin-top:10px;padding-bottom:12px}
+.exercise-screen-content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:8px 16px 24px}
+.picker-count{color:var(--muted);font-size:.92rem;padding:12px 0 4px}
+.picker-added{margin:14px 0 6px;padding:14px;border:1px solid rgba(47,123,255,.5);
+  border-radius:16px;background:rgba(47,123,255,.10)}
+.picker-added h2{font-size:1.05rem;margin-bottom:10px}
+.picker-added-list{display:flex;flex-wrap:wrap;gap:8px}
+.picker-added-chip{min-height:48px;padding:10px 14px;border-radius:999px;background:var(--blue);
+  color:#fff;font-weight:800;text-align:left}
+.exercise-item{width:100%;min-height:72px;display:flex;align-items:center;gap:14px;
+  padding:13px 8px;border-bottom:1px solid var(--line);text-align:left;border-radius:12px}
+.exercise-item:active{background:var(--card2)}
+.exercise-item b{display:block;font-size:1.08rem;line-height:1.3}
+.exercise-item small{display:block;color:var(--muted);font-size:.92rem;line-height:1.4;margin-top:3px}
+.exercise-status{width:48px;height:48px;flex:0 0 auto;border-radius:50%;display:flex;
+  align-items:center;justify-content:center;background:var(--card2);border:1px solid var(--line);
+  color:#8db8ff;font-size:1.45rem;font-weight:800}
+.exercise-item.added{background:rgba(47,123,255,.12)}
+.exercise-item.added .exercise-status{background:var(--blue);border-color:transparent;color:#fff}
+.exercise-item.already{opacity:.68}
+.exercise-item.already .exercise-status{background:rgba(34,197,94,.16);
+  border-color:rgba(34,197,94,.5);color:#7ee2a3}
+.picker-custom{margin-top:24px}
+.picker-custom .row{align-items:stretch}
+.picker-custom input{min-height:56px}
+.picker-custom .btn{min-height:56px;flex:0 0 auto}
+.exercise-screen-foot{display:flex;align-items:center;gap:14px;padding:12px 16px
+  calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);
+  background:rgba(13,18,27,.98)}
+.exercise-screen-foot .picker-counter{flex:1;min-width:0;color:var(--muted);
+  font-size:.95rem;line-height:1.35}
+.exercise-screen-foot .picker-counter b{display:block;color:var(--text);font-size:1rem}
+.exercise-screen-foot .btn{min-height:60px;min-width:132px;font-size:1.08rem;flex:0 0 auto}
+@media(max-width:420px){.exercise-screen-head{align-items:flex-start}
+ .picker-back{padding:12px}.exercise-screen-foot .btn{min-width:112px}}
 </style>
 </head>
 <body>
@@ -240,24 +397,24 @@ nav .dot{position:absolute;top:10px;right:calc(50% - 20px);width:9px;height:9px;
 <main id="main">
   <!-- TREINOS -->
   <section class="view" id="view-treinos" aria-label="Treinos">
-    <div class="row between" style="margin-bottom:12px">
-      <div><h1>Treinos</h1><p class="muted small">Escolha a divisão e comece.</p></div>
-    </div>
+    <h1>Treinos</h1>
+    <p class="sub">Escolha um treino e toque em Começar.</p>
+    <div id="continuar-treino"></div>
+    <div id="dica-inicio"></div>
     <article class="card livre-card">
-      <div class="row between"><h2 style="margin:0">✨ Treino livre</h2><span class="tag">do seu jeito</span></div>
-      <p class="muted small" style="margin:6px 0 12px">Monte o treino que quiser: comece vazio e adicione exercícios da biblioteca ou crie os seus.</p>
+      <div class="row between"><h2 style="margin:0">Treino livre</h2><span class="tag">do seu jeito</span></div>
+      <p class="muted" style="margin:8px 0 14px;line-height:1.5">Monte o treino que quiser, adicionando os exercícios na hora.</p>
       <label for="livre-nome">Nome do treino (opcional)</label>
-      <input id="livre-nome" placeholder="Ex.: Braço e ombro, Treino com a Duda…" autocomplete="off">
-      <button class="btn primary block" id="start-livre" style="margin-top:12px;min-height:54px">▶ Iniciar treino livre</button>
+      <input id="livre-nome" placeholder="Ex.: Braço e ombro" autocomplete="off">
+      <button class="btn primary block" id="start-livre" style="margin-top:12px;min-height:58px;font-size:1.08rem">Começar treino livre</button>
     </article>
+    <h2 style="margin-top:26px">Treinos prontos</h2>
     <div class="chips" id="div-filter" role="tablist" aria-label="Filtrar divisões"></div>
     <div class="div-grid" id="div-list"></div>
 
-    <h2 style="margin-top:26px">Biblioteca de exercícios</h2>
-    <label for="busca">Buscar exercício</label>
-    <input id="busca" type="search" placeholder="Ex.: supino, rosca, leg press…" autocomplete="off">
-    <div class="chips" id="grupo-filter" style="margin-top:10px" aria-label="Filtrar por grupo"></div>
-    <div class="card" id="biblio" style="padding-top:6px;padding-bottom:6px"></div>
+    <button class="btn primary block add-exercise-btn" id="add-exercise-treinos"
+      type="button" style="margin-top:26px">+ Adicionar exercício</button>
+    <p class="add-exercise-help" id="add-exercise-help"></p>
   </section>
 
   <!-- TREINO ATUAL -->
@@ -267,8 +424,8 @@ nav .dot{position:absolute;top:10px;right:calc(50% - 20px);width:9px;height:9px;
 
   <!-- NUTRIÇÃO -->
   <section class="view" id="view-nutricao" aria-label="Nutrição">
-    <h1 style="margin-bottom:4px">Nutrição</h1>
-    <p class="muted small" style="margin-bottom:14px">Totais de hoje e meta de proteína.</p>
+    <h1>Nutrição</h1>
+    <p class="sub">O que você já comeu hoje.</p>
     <div class="card">
       <div class="macros" id="macro-totais"></div>
       <div style="margin-top:16px">
@@ -280,8 +437,10 @@ nav .dot{position:absolute;top:10px;right:calc(50% - 20px);width:9px;height:9px;
     <h2>Adicionar rápido</h2>
     <div id="ref-rapidas"></div>
 
-    <h2 style="margin-top:22px">Nova refeição</h2>
-    <form class="card" id="form-ref">
+    <details class="secao" style="margin-top:22px">
+      <summary>Adicionar outra refeição</summary>
+      <div class="secao-corpo">
+    <form id="form-ref">
       <label for="ref-nome">Nome</label>
       <input id="ref-nome" placeholder="Ex.: Almoço" autocomplete="off">
       <div class="grid4" style="margin-top:12px">
@@ -292,6 +451,8 @@ nav .dot{position:absolute;top:10px;right:calc(50% - 20px);width:9px;height:9px;
       </div>
       <button class="btn primary block" type="submit" style="margin-top:14px">Adicionar refeição</button>
     </form>
+      </div>
+    </details>
 
     <h2 style="margin-top:22px">Hoje</h2>
     <div class="card" id="ref-hoje" style="padding-top:6px;padding-bottom:6px"></div>
@@ -299,12 +460,23 @@ nav .dot{position:absolute;top:10px;right:calc(50% - 20px);width:9px;height:9px;
 
   <!-- HISTÓRICO / PERFIL -->
   <section class="view" id="view-perfil" aria-label="Histórico e perfil">
-    <h1 style="margin-bottom:14px">Perfil</h1>
-    <div class="card" id="conta-card"></div>
-    <h2 style="margin-top:24px">Estatísticas</h2>
-    <div class="card" id="estatisticas"></div>
-    <h2 style="margin-top:24px">Medidas corporais</h2>
-    <form class="card" id="form-medidas">
+    <h1>Perfil</h1>
+    <p class="sub">Sua conta, seu progresso e seus ajustes.</p>
+    <details class="secao" open>
+      <summary>Conta</summary>
+      <div class="secao-corpo"><div class="card" id="conta-card"></div></div>
+    </details>
+    <details class="secao">
+      <summary>Histórico de treinos</summary>
+      <div class="secao-corpo"><div class="card" id="historico" style="padding-top:6px;padding-bottom:6px"></div></div>
+    </details>
+    <details class="secao">
+      <summary>Estatísticas</summary>
+      <div class="secao-corpo"><div class="card" id="estatisticas"></div></div>
+    </details>
+    <details class="secao">
+      <summary>Medidas corporais</summary>
+      <div class="secao-corpo"><form class="card" id="form-medidas">
       <div class="grid2">
         <div><label for="med-data">Data</label><input id="med-data" type="date"></div>
         <div><label for="med-peso">Peso (kg) *</label><input id="med-peso" inputmode="decimal" placeholder="Ex.: 72,5"></div>
@@ -315,12 +487,11 @@ nav .dot{position:absolute;top:10px;right:calc(50% - 20px);width:9px;height:9px;
       </div>
       <button class="btn primary block" type="submit" style="margin-top:14px">Registrar medida</button>
       <div id="medidas-lista" style="margin-top:8px"></div>
-    </form>
-    <h2 style="margin-top:24px">Histórico</h2>
-    <div class="card" id="historico" style="padding-top:6px;padding-bottom:6px"></div>
-
-    <h2 style="margin-top:24px">Perfil e metas</h2>
-    <form class="card" id="form-perfil">
+    </form></div>
+    </details>
+    <details class="secao">
+      <summary>Ajustes</summary>
+      <div class="secao-corpo"><form class="card" id="form-perfil">
       <label for="perfil-nome">Nome</label>
       <input id="perfil-nome" autocomplete="name" placeholder="Seu nome">
       <div class="grid2" style="margin-top:12px">
@@ -334,10 +505,63 @@ nav .dot{position:absolute;top:10px;right:calc(50% - 20px);width:9px;height:9px;
         <span style="color:var(--text);font-size:.95rem">Som ao fim do descanso</span>
       </label>
       <button class="btn primary block" type="submit" style="margin-top:8px">Salvar perfil</button>
-    </form>
+    </form></div>
+    </details>
     <p class="muted small" style="text-align:center;margin-top:16px">CargaMax · Full Body · Upper/Lower · PPL</p>
   </section>
 </main>
+
+<!-- Tela própria da biblioteca de exercícios -->
+<section class="exercise-screen" id="exercise-picker" role="dialog" aria-modal="true"
+  aria-hidden="true" aria-labelledby="picker-title">
+  <div class="exercise-screen-inner">
+    <div class="exercise-screen-head">
+      <button class="picker-back" id="picker-back" type="button">← Voltar</button>
+      <div class="grow">
+        <h1 id="picker-title">Adicionar exercício</h1>
+        <p id="picker-subtitle"></p>
+      </div>
+    </div>
+
+    <div class="exercise-screen-controls">
+      <label for="picker-search">Buscar exercício</label>
+      <input id="picker-search" type="search" placeholder="Ex.: supino, costas, rosca…"
+        autocomplete="off">
+      <div class="chips" id="picker-groups" aria-label="Filtrar por grupo muscular"></div>
+    </div>
+
+    <div class="exercise-screen-content" id="picker-content">
+      <div id="picker-added"></div>
+      <p class="picker-count" id="picker-count" aria-live="polite"></p>
+      <div id="picker-list"></div>
+
+      <article class="card picker-custom">
+        <h2>Não achou o exercício?</h2>
+        <p class="muted" style="line-height:1.5;margin-bottom:14px">
+          Crie um personalizado e ele entra direto no treino.</p>
+        <label for="custom-exercise-name">Nome do exercício</label>
+        <div class="row">
+          <input id="custom-exercise-name" class="grow" placeholder="Ex.: Rosca no cabo"
+            autocomplete="off">
+          <button class="btn primary" id="custom-exercise-add" type="button">Adicionar</button>
+        </div>
+      </article>
+    </div>
+
+    <div class="exercise-screen-foot">
+      <div class="picker-counter" id="picker-counter" aria-live="polite"></div>
+      <button class="btn primary" id="picker-done" type="button">Pronto</button>
+    </div>
+  </div>
+</section>
+
+<div id="workoutbar" aria-label="Progresso do treino">
+  <div class="inner">
+    <div class="prog"><b id="workout-progresso"></b>
+      <div class="progress"><i id="workout-barra"></i></div></div>
+    <button class="btn primary" id="workout-finish">Finalizar treino</button>
+  </div>
+</div>
 
 <div id="timerbar" aria-live="polite">
   <div class="inner">
@@ -526,11 +750,26 @@ const hojeISO = () => { const d=new Date(); return d.getFullYear()+'-'+String(d.
 const TIPOS_SERIE=['normal','aquecimento','falha','drop'];
 function normSerie(s){
   s=s&&typeof s==='object'?s:{};
-  const rpe=num(s.rpe);
-  return {reps:num(s.reps)||8,carga:num(s.carga),concluida:!!s.concluida,
+  const rpe=num(s.rpe), concluida=!!s.concluida;
+  /* carga/reps = valor digitado (null = campo vazio, mostrando o
+     fantasma). cargaSugerida/repsSugerida = valor apagado da última
+     vez ou da ficha, que vale se a série for marcada sem digitar. */
+  let carga=(s.carga==null||s.carga==='')?null:num(s.carga);
+  let reps=(s.reps==null||s.reps==='')?null:num(s.reps);
+  const cargaSugerida=s.cargaSugerida!=null?num(s.cargaSugerida):(carga||0);
+  const repsSugerida=(s.repsSugerida!=null?num(s.repsSugerida):(reps||0))||10;
+  /* Migração: série não concluída salva no formato antigo vinha
+     pré-preenchida; vira fantasma apagado com o mesmo valor. */
+  if(!concluida&&s.cargaSugerida==null&&s.repsSugerida==null){carga=null;reps=null;}
+  return {reps,carga,cargaSugerida,repsSugerida,concluida,
+    cargaDoFantasma:concluida&&!!s.cargaDoFantasma,
+    repsDoFantasma:concluida&&!!s.repsDoFantasma,
     tipo:TIPOS_SERIE.includes(s.tipo)?s.tipo:'normal',
     rpe:(rpe>=6&&rpe<=10)?Math.round(rpe*2)/2:null};
 }
+/* Valor que conta de verdade: o digitado, ou o fantasma se vazio. */
+const valorEfetivo=(s,campo)=>(s&&s[campo]!=null&&s[campo]!=='')
+  ? num(s[campo]) : num(s&&s[campo+'Sugerida']);
 function normExercicio(ex){
   ex=ex&&typeof ex==='object'?ex:{};
   const nome=String(ex.nome||'Exercício').replace(/\s*\(\d+\)\s*$/,'');
@@ -593,7 +832,7 @@ const fmtNum=n=>String(Math.round(num(n)*10)/10).replace('.',',');
 const seriesValidas=ex=>(ex&&Array.isArray(ex.series)?ex.series:[])
   .filter(s=>s.concluida&&s.tipo!=='aquecimento');
 const volumeExercicio=ex=>seriesValidas(ex)
-  .reduce((a,s)=>a+num(s.carga)*num(s.reps),0);
+  .reduce((a,s)=>a+valorEfetivo(s,'carga')*valorEfetivo(s,'reps'),0);
 function ultimaExecucao(nome){
   for(const h of historico){
     const ex=(h.exercicios||[]).find(e=>e.nome===nome&&seriesValidas(e).length);
@@ -603,20 +842,25 @@ function ultimaExecucao(nome){
 }
 function textoFantasma(nome){
   const u=ultimaExecucao(nome); if(!u) return '';
-  const cargas=[...new Set(u.series.map(s=>num(s.carga)))];
+  const cargas=[...new Set(u.series.map(s=>valorEfetivo(s,'carga')))];
   const detalhe=cargas.length===1
-    ? fmtNum(cargas[0])+'kg × '+u.series.map(s=>num(s.reps)).join(', ')
-    : u.series.map(s=>fmtNum(s.carga)+'kg × '+num(s.reps)).join(' · ');
+    ? fmtNum(cargas[0])+'kg × '+u.series.map(s=>valorEfetivo(s,'reps')).join(', ')
+    : u.series.map(s=>fmtNum(valorEfetivo(s,'carga'))+'kg × '+valorEfetivo(s,'reps')).join(' · ');
   return 'Última vez: '+detalhe;
 }
-/* Sugestão inicial: repete carga/reps da última execução quando existe. */
+/* Séries novas nascem com o campo vazio e o fantasma apagado:
+   carga/reps da última execução, série a série, quando existe;
+   senão, a sugestão da ficha. Marcar sem digitar repete o fantasma. */
 function seriesSugeridas(nome,base){
   const planejadas=(base&&base.length?base:[{reps:10,carga:0},{reps:10,carga:0},{reps:10,carga:0}])
-    .map(s=>({reps:num(s.reps)||10,carga:num(s.carga),concluida:false,tipo:'normal',rpe:null}));
+    .map(s=>({reps:null,carga:null,repsSugerida:num(s.reps)||10,
+      cargaSugerida:num(s.carga),cargaDoFantasma:false,repsDoFantasma:false,
+      concluida:false,tipo:'normal',rpe:null}));
   const u=ultimaExecucao(nome); if(!u) return planejadas;
   return planejadas.map((s,i)=>{
     const anterior=u.series[Math.min(i,u.series.length-1)];
-    return {...s,carga:num(anterior.carga),reps:num(anterior.reps)||s.reps};
+    return {...s,cargaSugerida:valorEfetivo(anterior,'carga'),
+      repsSugerida:valorEfetivo(anterior,'reps')||s.repsSugerida};
   });
 }
 function criarExercicio(nome,grupo,base){
@@ -631,7 +875,7 @@ function melhoresAnteriores(){
   historico.forEach(h=>(h.exercicios||[]).forEach(ex=>{
     const validas=seriesValidas(ex); if(!validas.length)return;
     const atual=mapa[ex.nome]||{carga:0,volume:0};
-    atual.carga=Math.max(atual.carga,...validas.map(s=>num(s.carga)));
+    atual.carga=Math.max(atual.carga,...validas.map(s=>valorEfetivo(s,'carga')));
     atual.volume=Math.max(atual.volume,volumeExercicio(ex));
     mapa[ex.nome]=atual;
   }));
@@ -642,7 +886,7 @@ function detectarPRs(exercicios){
   exercicios.forEach(ex=>{
     const validas=seriesValidas(ex), antes=anteriores[ex.nome];
     if(!validas.length||!antes) return; /* 1ª vez vira a marca a bater */
-    const carga=Math.max(...validas.map(s=>num(s.carga)));
+    const carga=Math.max(...validas.map(s=>valorEfetivo(s,'carga')));
     const volume=volumeExercicio(ex);
     if(carga>antes.carga) prs.push({nome:ex.nome,tipo:'carga',valor:carga,anterior:antes.carga});
     if(volume>antes.volume) prs.push({nome:ex.nome,tipo:'volume',valor:Math.round(volume),anterior:Math.round(antes.volume)});
@@ -703,11 +947,35 @@ function renderNav(){
 function irPara(id){
   aba=id;
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+id));
-  renderNav(); window.scrollTo({top:0,behavior:'instant'});
+  renderNav(); atualizarBarraTreino(); window.scrollTo({top:0,behavior:'instant'});
 }
 
 /* ================= Treinos / biblioteca ================= */
-let filtroPlano='Todos', filtroGrupo='Todos', busca='';
+let filtroPlano='Todos';
+function renderDica(){
+  const el=$('#dica-inicio'); if(!el) return;
+  let vista=false; try{ vista=!!localStorage.getItem('cargamax_dica_vista'); }catch(e){}
+  if(vista||historico.length){ el.innerHTML=''; return; }
+  el.innerHTML='<article class="card dica"><h2 style="margin:0">Como funciona</h2><ol>'
+    +'<li>Escolha um treino abaixo e toque em <b>Começar</b>.</li>'
+    +'<li>Faça a série e toque no <b>✓</b> para marcar.</li>'
+    +'<li>No fim, toque em <b>Finalizar treino</b>.</li></ol>'
+    +'<button class="btn primary block" id="dica-ok">Entendi</button></article>';
+  $('#dica-ok').onclick=()=>{
+    try{ localStorage.setItem('cargamax_dica_vista','1'); }catch(e){}
+    renderDica();
+  };
+}
+function renderContinuar(){
+  const el=$('#continuar-treino'); if(!el) return;
+  if(!treino){ el.innerHTML=''; return; }
+  const st=statsTreino();
+  el.innerHTML='<article class="card hero-card"><span class="tag">treino em andamento</span>'
+    +'<h2 style="margin-top:10px">'+esc(treino.nome)+'</h2>'
+    +'<p class="muted">'+st.feitas+' de '+st.total+' séries feitas · '+st.pct+'%</p>'
+    +'<button class="btn primary block" id="btn-continuar">Continuar treino</button></article>';
+  $('#btn-continuar').onclick=()=>irPara('atual');
+}
 const PLANOS=['Todos','Full Body','Upper/Lower','Push/Pull/Legs'];
 function renderTreinos(){
   $('#div-filter').innerHTML=PLANOS.map(p=>
@@ -720,37 +988,224 @@ function renderTreinos(){
     const totalSeries=d.ex.reduce((a,e)=>a+e[1],0);
     return '<article class="card div-card"><div class="row between"><h3>'+esc(d.nome)+'</h3>'
       +'<span class="tag">'+esc(d.plano)+'</span></div>'
-      +'<p class="muted small" style="margin-top:4px">'+esc(d.freq)+' · '+esc(d.dur)+' · '+totalSeries+' séries</p>'
+      +'<p class="div-meta">'+esc(d.freq)+' · '+esc(d.dur)+'<br>'
+      +d.ex.length+' exercícios · '+totalSeries+' séries</p>'
+      +'<details class="ver-ex"><summary>Ver os exercícios</summary>'
       +(d.nota?'<p class="nota">'+esc(d.nota)+'</p>':'')+'<ul>'
       +d.ex.map(e=>'<li><span>'+esc(e[0])+'</span><span>'+e[1]+'×'+e[2]+'</span></li>').join('')
-      +'</ul><button class="btn primary block" data-start="'+d.id+'">▶ Iniciar '+esc(d.nome)+'</button></article>';
+      +'</ul></details>'
+      +'<button class="btn primary block" data-start="'+d.id+'">Começar</button></article>';
   }).join('');
   document.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>iniciarDivisao(b.dataset.start));
-  renderBiblio();
+  renderContinuar(); renderDica(); renderBotaoAdicionarTreinos();
 }
-function renderBiblio(){
+function renderBotaoAdicionarTreinos(){
+  const ajuda=$('#add-exercise-help'); if(!ajuda) return;
+  ajuda.textContent=treino
+    ? 'Abre a lista completa para adicionar ao treino “'+treino.nome+'”, já em andamento.'
+    : 'Abre a lista completa. Ao escolher um exercício, começamos um treino livre para você.';
+}
+
+/* ================= Tela de adicionar exercício =================
+   A biblioteca não fica mais embutida nas abas: um botão grande abre
+   esta tela própria. Tocar adiciona sem sair da lista, para escolher
+   vários; o contador e o botão Pronto fecham o fluxo. Sem treino em
+   andamento, a primeira escolha inicia um treino livre com ela. */
+let seletorOrigem='treinos', seletorBusca='', seletorGrupo='Todos';
+let seletorAdicionados=[], seletorCriouTreino=false;
+const normalizarTexto=s=>String(s||'').trim().toLowerCase()
+  .normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function garantirTreinoParaAdicionar(){
+  if(treino) return false;
+  const campoNome=$('#livre-nome');
+  const nome=((campoNome&&campoNome.value)||'').trim()||'Treino livre';
+  treino={id:Date.now(),nome,livre:true,inicioTs:Date.now(),
+    iniciadoEm:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),
+    exercicios:[]};
+  if(campoNome) campoNome.value='';
+  seletorCriouTreino=true;
+  return true;
+}
+function atualizarAposSeletor(){
+  persist(); renderAtual(); renderTreinos(); renderNav();
+  renderSeletorExercicios();
+}
+function removerAdicionadoAgora(nome){
+  const i=seletorAdicionados.findIndex(ex=>
+    normalizarTexto(ex.nome)===normalizarTexto(nome));
+  if(i<0) return false;
+  const removido=seletorAdicionados.splice(i,1)[0];
+  if(treino){
+    const j=treino.exercicios.indexOf(removido);
+    if(j>=0) treino.exercicios.splice(j,1);
+  }
+  atualizarAposSeletor();
+  toast(removido.nome+' removido');
+  return true;
+}
+function adicionarExercicioSelecionado(nome,grupo){
+  nome=String(nome||'').trim(); if(!nome) return false;
+  /* Tocar de novo num exercício escolhido agora desfaz a escolha. */
+  if(seletorAdicionados.some(ex=>normalizarTexto(ex.nome)===normalizarTexto(nome)))
+    return removerAdicionadoAgora(nome);
+  if(treino&&treino.exercicios.some(ex=>
+      normalizarTexto(ex.nome)===normalizarTexto(nome))){
+    toast(nome+' já está no treino');
+    return false;
+  }
+  garantirTreinoParaAdicionar();
+  const exercicio=criarExercicio(nome,grupo);
+  treino.exercicios.push(exercicio);
+  seletorAdicionados.push(exercicio);
+  atualizarAposSeletor();
+  toast(nome+' adicionado');
+  return true;
+}
+function renderSeletorExercicios(){
+  const tela=$('#exercise-picker'); if(!tela) return;
+  $('#picker-subtitle').textContent=treino
+    ? 'Toque para adicionar ao treino “'+treino.nome+'”. Pode escolher vários.'
+    : 'Toque em um exercício para começar um treino livre com ele. Pode escolher vários.';
+
   const grupos=['Todos',...new Set(EX.map(e=>e.grupo))];
-  $('#grupo-filter').innerHTML=grupos.map(g=>
-    '<button class="chip'+(filtroGrupo===g?' on':'')+'" data-grupo="'+esc(g)+'">'+esc(g)+'</button>').join('');
-  document.querySelectorAll('#grupo-filter .chip').forEach(b=>b.onclick=()=>{
-    filtroGrupo=b.dataset.grupo; renderBiblio();});
-  const q=busca.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-  const lista=EX.filter(e=>(filtroGrupo==='Todos'||e.grupo===filtroGrupo)
-    &&(!q||norm(e.nome).includes(q)));
-  $('#biblio').innerHTML = lista.length ? lista.map(e=>
-    '<div class="list-item"><div class="grow"><b>'+esc(e.nome)+'</b>'
-    +'<div class="muted small">'+esc(e.grupo)+' · '+esc(e.equip)+'</div></div>'
-    +(treino?'<button class="icon-btn" data-add="'+e.id+'" aria-label="Adicionar '+esc(e.nome)+' ao treino atual">'+icon('plus')+'</button>':'')
-    +'</div>').join('')
-    : '<div class="empty"><div class="big">🔍</div>Nenhum exercício encontrado.<br>Tente outro nome ou grupo.</div>';
-  document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{
-    const e=EX.find(x=>x.id==b.dataset.add); if(!e||!treino)return;
-    treino.exercicios.push(criarExercicio(e.nome,e.grupo));
-    persist(); renderAtual(); renderNav(); toast(e.nome+' adicionado ao treino');
+  $('#picker-groups').innerHTML=grupos.map(g=>
+    '<button type="button" class="chip'+(seletorGrupo===g?' on':'')
+    +'" data-picker-grupo="'+esc(g)+'" aria-pressed="'+(seletorGrupo===g)+'">'
+    +esc(g)+'</button>').join('');
+  document.querySelectorAll('[data-picker-grupo]').forEach(b=>b.onclick=()=>{
+    seletorGrupo=b.dataset.pickerGrupo;
+    renderSeletorExercicios();
+    const novo=[...document.querySelectorAll('[data-picker-grupo]')]
+      .find(x=>x.dataset.pickerGrupo===seletorGrupo);
+    if(novo) novo.focus({preventScroll:true});
   });
+
+  const qtd=seletorAdicionados.length;
+  $('#picker-added').innerHTML=qtd
+    ? '<section class="picker-added" aria-label="Exercícios adicionados agora">'
+      +'<h2>Adicionados agora ('+qtd+')</h2><div class="picker-added-list">'
+      +seletorAdicionados.map(ex=>
+        '<button type="button" class="picker-added-chip" data-picker-remove="'
+        +esc(ex.nome)+'" aria-label="Remover '+esc(ex.nome)+' do treino">'
+        +'✓ '+esc(ex.nome)+' ×</button>').join('')
+      +'</div></section>'
+    : '';
+  document.querySelectorAll('[data-picker-remove]').forEach(b=>
+    b.onclick=()=>removerAdicionadoAgora(b.dataset.pickerRemove));
+
+  const q=normalizarTexto(seletorBusca);
+  const lista=EX.filter(e=>(seletorGrupo==='Todos'||e.grupo===seletorGrupo)
+    &&(!q||normalizarTexto(e.nome).includes(q)
+      ||normalizarTexto(e.grupo).includes(q)
+      ||normalizarTexto(e.equip).includes(q)));
+  $('#picker-count').textContent=lista.length===1
+    ? '1 exercício encontrado'
+    : lista.length+' exercícios'+(q||seletorGrupo!=='Todos'?' encontrados':' na lista completa');
+  $('#picker-list').innerHTML=lista.length?lista.map(e=>{
+    const adicionadoAgora=seletorAdicionados.some(ex=>
+      normalizarTexto(ex.nome)===normalizarTexto(e.nome));
+    const jaEstava=!adicionadoAgora&&!!treino&&treino.exercicios.some(ex=>
+      normalizarTexto(ex.nome)===normalizarTexto(e.nome));
+    const estado=adicionadoAgora?'Adicionado agora · toque para remover'
+      :jaEstava?'Já está no treino':'Toque para adicionar';
+    return '<button type="button" class="exercise-item'
+      +(adicionadoAgora?' added':'')+(jaEstava?' already':'')
+      +'" data-picker-exercise="'+e.id+'" aria-pressed="'+adicionadoAgora+'" '
+      +'aria-label="'+esc(e.nome)+'. '+estado+'"'+(jaEstava?' disabled':'')+'>'
+      +'<span class="grow"><b>'+esc(e.nome)+'</b><small>'
+      +esc(e.grupo)+' · '+esc(e.equip)+' · '+estado+'</small></span>'
+      +'<span class="exercise-status" aria-hidden="true">'
+      +(adicionadoAgora||jaEstava?'✓':'+')+'</span></button>';
+  }).join('')
+    : '<div class="empty"><div class="big">Nenhum exercício encontrado</div>'
+      +'<p style="margin:8px 0 18px">Tente outro nome, limpe a busca ou crie um personalizado no fim da tela.</p>'
+      +'<button class="btn block" id="picker-clear" type="button">Limpar busca e filtro</button></div>';
+  document.querySelectorAll('[data-picker-exercise]').forEach(b=>b.onclick=()=>{
+    const e=EX.find(x=>x.id==b.dataset.pickerExercise);
+    if(e) adicionarExercicioSelecionado(e.nome,e.grupo);
+  });
+  const limpar=$('#picker-clear');
+  if(limpar) limpar.onclick=()=>{
+    seletorBusca=''; seletorGrupo='Todos'; $('#picker-search').value='';
+    renderSeletorExercicios(); $('#picker-search').focus();
+  };
+
+  $('#picker-counter').innerHTML=qtd
+    ? '<b>'+qtd+(qtd===1?' exercício adicionado':' exercícios adicionados')+'</b>'
+      +'Toque em Pronto para ver o treino.'
+    : '<b>Nenhum exercício adicionado</b>Toque em um exercício da lista.';
+  $('#picker-done').textContent=qtd?'Pronto · ver treino':'Pronto';
 }
-$('#busca').addEventListener('input',e=>{busca=e.target.value;renderBiblio();});
+function abrirSeletorExercicios(origem){
+  seletorOrigem=origem||aba;
+  seletorBusca=''; seletorGrupo='Todos';
+  seletorAdicionados=[]; seletorCriouTreino=false;
+  $('#picker-search').value='';
+  $('#custom-exercise-name').value='';
+  $('#picker-content').scrollTop=0;
+  const tela=$('#exercise-picker');
+  tela.classList.add('show');
+  tela.setAttribute('aria-hidden','false');
+  document.body.classList.add('seletor-aberto');
+  renderSeletorExercicios();
+  $('#picker-back').focus({preventScroll:true});
+}
+function fecharSeletorExercicios(){
+  const qtd=seletorAdicionados.length;
+  const origem=seletorOrigem;
+  /* Se a tela criou um treino livre e a pessoa desfez tudo, não deixa
+     um treino vazio para trás. */
+  if(!qtd&&seletorCriouTreino&&treino&&!treino.exercicios.length){
+    treino=null; persist();
+  }
+  const tela=$('#exercise-picker');
+  tela.classList.remove('show');
+  tela.setAttribute('aria-hidden','true');
+  document.body.classList.remove('seletor-aberto');
+  seletorAdicionados=[]; seletorCriouTreino=false;
+  renderTreinos(); renderAtual(); renderNav();
+  if(qtd>0){
+    irPara('atual');
+    const botao=$('#add-exercise-current');
+    if(botao&&botao.scrollIntoView)
+      setTimeout(()=>botao.scrollIntoView({block:'center'}),0);
+    if(botao) botao.focus({preventScroll:true});
+  }else if(origem==='atual'){
+    const botao=$('#add-exercise-current');
+    if(botao) botao.focus({preventScroll:true});
+  }else{
+    const botao=$('#add-exercise-treinos');
+    if(botao) botao.focus({preventScroll:true});
+  }
+}
+function adicionarExercicioPersonalizado(){
+  const campo=$('#custom-exercise-name');
+  const nome=(campo.value||'').trim();
+  if(!nome){ toast('Digite o nome do exercício'); campo.focus(); return; }
+  const daBiblioteca=EX.find(e=>normalizarTexto(e.nome)===normalizarTexto(nome));
+  const antes=seletorAdicionados.length;
+  if(daBiblioteca) adicionarExercicioSelecionado(daBiblioteca.nome,daBiblioteca.grupo);
+  else adicionarExercicioSelecionado(nome,'Personalizado');
+  if(seletorAdicionados.length>antes){
+    campo.value='';
+    campo.focus({preventScroll:true});
+  }
+}
+$('#add-exercise-treinos').onclick=()=>abrirSeletorExercicios('treinos');
+$('#picker-back').onclick=fecharSeletorExercicios;
+$('#picker-done').onclick=fecharSeletorExercicios;
+$('#picker-search').addEventListener('input',e=>{
+  seletorBusca=e.target.value;
+  renderSeletorExercicios();
+});
+$('#custom-exercise-add').onclick=adicionarExercicioPersonalizado;
+$('#custom-exercise-name').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){ e.preventDefault(); adicionarExercicioPersonalizado(); }
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&$('#exercise-picker').classList.contains('show'))
+    fecharSeletorExercicios();
+});
 
 /* ================= Treino ativo ================= */
 function iniciarDivisao(id){
@@ -760,8 +1215,8 @@ function iniciarDivisao(id){
       iniciadoEm:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),
       exercicios:d.ex.map(e=>criarExercicio(e[0],(exByName(e[0])||{}).grupo||'',
         Array.from({length:e[1]},()=>({reps:e[2],carga:e[3]}))))};
-    persist(); renderAtual(); renderBiblio(); irPara('atual');
-    toast(d.nome+' iniciado. Bora! 💪');
+    persist(); renderAtual(); renderTreinos(); irPara('atual');
+    toast(d.nome+' iniciado. Bora!');
   };
   if(treino) confirmar('Trocar de treino?',
     'Você já tem "'+treino.nome+'" em andamento. Iniciar "'+d.nome+'" descarta o atual.',
@@ -775,8 +1230,8 @@ function iniciarLivre(){
       iniciadoEm:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),
       exercicios:[]};
     $('#livre-nome').value='';
-    persist(); renderAtual(); renderBiblio(); irPara('atual');
-    toast('Treino livre iniciado. Adicione os exercícios! ✨');
+    persist(); renderAtual(); renderTreinos(); irPara('atual');
+    toast('Treino livre iniciado. Adicione os exercícios.');
   };
   if(treino) confirmar('Trocar de treino?',
     'Você já tem "'+treino.nome+'" em andamento. Iniciar o treino livre descarta o atual.',
@@ -785,64 +1240,20 @@ function iniciarLivre(){
 }
 $('#start-livre').onclick=iniciarLivre;
 
-let buscaPicker='';
-function pickerHTML(){
-  const q=buscaPicker.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-  const lista=EX.filter(e=>!q||norm(e.nome).includes(q)||norm(e.grupo).includes(q)).slice(0,30);
-  return '<article class="card"><h3 style="margin-bottom:10px">➕ Adicionar exercício</h3>'
-    +'<label for="picker-busca">Buscar na biblioteca</label>'
-    +'<input id="picker-busca" type="search" placeholder="Ex.: supino, costas, rosca…" '
-    +'autocomplete="off" value="'+esc(buscaPicker)+'">'
-    +'<div style="margin-top:6px">'
-    +(lista.length?lista.map(e=>'<div class="picker-item"><div class="grow"><b>'+esc(e.nome)+'</b>'
-      +'<div class="muted small">'+esc(e.grupo)+' · '+esc(e.equip)+'</div></div>'
-      +'<button class="icon-btn" data-pick="'+e.id+'" aria-label="Adicionar '+esc(e.nome)+'">'+icon('plus')+'</button></div>').join('')
-      :'<p class="muted small" style="padding:12px 0">Nada encontrado. Crie um exercício personalizado abaixo.</p>')
-    +'</div>'
-    +'<label for="custom-nome" style="margin-top:14px">Exercício personalizado</label>'
-    +'<div class="row"><input id="custom-nome" class="grow" placeholder="Nome do exercício" autocomplete="off">'
-    +'<button class="btn primary" id="custom-add" style="flex:0 0 auto">Adicionar</button></div>'
-    +'</article>';
-}
-function ligarPicker(box){
-  const inp=box.querySelector('#picker-busca');
-  if(inp) inp.addEventListener('input',()=>{
-    buscaPicker=inp.value; const pos=inp.selectionStart;
-    renderAtual();
-    const novo=$('#picker-busca'); if(novo){novo.focus();
-      try{novo.setSelectionRange(pos,pos);}catch(e){}}
-  });
-  box.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
-    const e=EX.find(x=>x.id==b.dataset.pick); if(!e||!treino)return;
-    treino.exercicios.push(criarExercicio(e.nome,e.grupo));
-    persist(); renderAtual(); toast(e.nome+' adicionado ✓');
-  });
-  const addCustom=()=>{
-    const nome=($('#custom-nome').value||'').trim();
-    if(!nome){toast('Digite o nome do exercício');return;}
-    treino.exercicios.push(criarExercicio(nome,'Personalizado'));
-    persist(); renderAtual(); toast(nome+' adicionado ✓');
-  };
-  const btn=box.querySelector('#custom-add');
-  if(btn)btn.onclick=addCustom;
-  const cn=box.querySelector('#custom-nome');
-  if(cn)cn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addCustom();}});
-}
 function statsTreino(){
   if(!treino) return {feitas:0,total:0,pct:0,volume:0,seriesTrabalho:0,aquecimentos:0};
   let feitas=0,total=0,volume=0,seriesTrabalho=0,aquecimentos=0;
   treino.exercicios.forEach(ex=>ex.series.forEach(s=>{total++;
     if(s.concluida){feitas++;
       if(s.tipo==='aquecimento') aquecimentos++;
-      else {seriesTrabalho++;volume+=num(s.carga)*num(s.reps);}
+      else {seriesTrabalho++;volume+=valorEfetivo(s,'carga')*valorEfetivo(s,'reps');}
     }}));
   return {feitas,total,pct:total?Math.round(feitas/total*100):0,
     volume:Math.round(volume),seriesTrabalho,aquecimentos};
 }
 const ROTULO_TIPO={normal:'Normal',aquecimento:'Aquecimento',falha:'Até a falha',drop:'Drop set'};
 const SIGLA_TIPO={normal:'',aquecimento:'A',falha:'F',drop:'D'};
-let rpeAberto=null, calcAnilhas=null;
+let rpeAberto=null, calcAnilhas=null, opcoesAberto=null;
 function posicaoSuperset(ei){
   const ex=treino&&treino.exercicios[ei];
   if(!ex||!ex.supersetId) return null;
@@ -884,94 +1295,128 @@ function calcResultadoHTML(r){
     +(r.restante>0?' · faltam '+fmtNum(r.restante*2)+' kg para o alvo com essas anilhas':'')
     +'</p>';
 }
+function atualizarBarraTreino(){
+  const bar=$('#workoutbar'); if(!bar) return;
+  const mostrar=!!treino&&aba==='atual';
+  bar.classList.toggle('show',mostrar);
+  document.body.classList.toggle('com-workoutbar',mostrar);
+  if(mostrar){
+    const st=statsTreino();
+    $('#workout-progresso').textContent=st.feitas+' de '+st.total+' séries · '+st.pct+'%';
+    $('#workout-barra').style.width=st.pct+'%';
+  }
+  pintarTimer();
+}
 function renderAtual(){
   const box=$('#atual-content');
   if(!treino){
-    box.innerHTML='<h1 style="margin-bottom:14px">Treino atual</h1><div class="card empty">'
-      +'<div class="big">🏋️</div><b>Nenhum treino em andamento</b>'
-      +'<p style="margin:8px 0 18px">Escolha uma divisão ou monte um treino livre.</p>'
-      +'<div class="row" style="justify-content:center;flex-wrap:wrap">'
-      +'<button class="btn primary" id="go-treinos">Ver treinos</button>'
-      +'<button class="btn" id="go-livre">✨ Treino livre</button></div></div>';
+    box.innerHTML='<h1>Treino</h1><p class="sub">Nenhum treino em andamento.</p>'
+      +'<div class="card empty"><div class="big">Pronto para treinar?</div>'
+      +'<p style="margin:8px 0 18px">Escolha um treino pronto ou monte o seu.</p>'
+      +'<button class="btn primary block" id="go-treinos" style="min-height:58px">Ver treinos</button>'
+      +'<button class="btn block" id="go-livre" style="margin-top:10px;min-height:58px">Começar treino livre</button></div>';
     $('#go-treinos').onclick=()=>irPara('treinos');
-    $('#go-livre').onclick=()=>{irPara('treinos');iniciarLivre();}; return;
+    $('#go-livre').onclick=()=>{irPara('treinos');iniciarLivre();};
+    atualizarBarraTreino(); renderContinuar(); return;
   }
   const st=statsTreino();
-  box.innerHTML='<div class="row between" style="margin-bottom:6px"><h1>'+esc(treino.nome)+'</h1>'
-    +'<span class="tag">desde '+esc(treino.iniciadoEm||'')+'</span></div>'
-    +'<p class="muted small" style="margin-bottom:12px">'+st.feitas+' de '+st.total+' séries · '
-    +st.volume.toLocaleString('pt-BR')+' kg de volume'
-    +(st.aquecimentos?' · aquecimento fora do volume':'')+'</p>'
-    +'<div class="progress" style="margin-bottom:16px"><i style="width:'+st.pct+'%"></i></div>'
+  box.innerHTML='<h1>'+esc(treino.nome)+'</h1>'
+    +'<p class="sub">Marque cada série no ✓ quando terminar. Valor apagado é a última vez — marcar sem digitar repete ele.</p>'
     +(treino.livre&&!treino.exercicios.length
-      ?'<div class="card empty"><div class="big">✨</div><b>Treino vazio por enquanto</b>'
-       +'<p style="margin-top:8px">Adicione o primeiro exercício aqui embaixo e monte do seu jeito.</p></div>':'')
+      ?'<div class="card empty"><div class="big">Treino vazio por enquanto</div>'
+       +'<p style="margin-top:8px">Adicione o primeiro exercício aqui embaixo.</p></div>':'')
     +treino.exercicios.map((ex,ei)=>{
       const fantasma=textoFantasma(ex.nome), superInfo=posicaoSuperset(ei);
       const descansoAtual=ex.descanso||perfil.descanso;
+      const aberto=opcoesAberto===ei;
       return '<article class="card'+(superInfo?' superset':'')+'">'
       +(superInfo?'<div class="superset-tag">Superset · '
-        +(superInfo.primeiro?'1º exercício — sem descanso ao terminar a série':'2º exercício — descanso depois dele')
+        +(superInfo.primeiro?'1º exercício, sem descanso depois da série':'2º exercício, descanso depois dele')
         +'</div>':'')
-      +'<div class="row between" style="margin-top:'+(superInfo?'6px':'0')+'"><h3>'+esc(ex.nome)+'</h3>'
-      +(treino.livre
-        ?'<button class="icon-btn del" data-removeex="'+ei+'" aria-label="Remover '+esc(ex.nome)+' do treino">'+icon('trash')+'</button>'
-        :'<span class="muted small">'+esc(ex.grupo)+'</span>')+'</div>'
-      +(treino.livre&&ex.grupo?'<p class="muted small">'+esc(ex.grupo)+'</p>':'')
-      +(fantasma?'<div class="ghost">👻 '+esc(fantasma)
-        +'<br><span class="small">Carga e reps já vêm sugeridas da última vez.</span></div>':'')
-      +'<div class="field-labels" style="margin-top:10px"><span>Tipo</span><span>Carga (kg)</span><span>Reps</span><span></span></div>'
+      +'<div class="row between" style="margin-top:'+(superInfo?'6px':'0')+'">'
+      +'<h3 class="ex-nome grow">'+esc(ex.nome)+'</h3>'
+      +'<button class="dots-btn'+(aberto?' on':'')+'" data-opcoes="'+ei+'" aria-expanded="'+aberto+'" '
+      +'aria-label="Mais opções de '+esc(ex.nome)+'">⋯</button></div>'
+      +(fantasma?'<p class="ghost">'+esc(fantasma)+'</p>':'')
+      +'<div class="field-labels" style="margin-top:12px"><span>Série</span><span>Carga (kg)</span><span>Reps</span><span></span></div>'
       +ex.series.map((s,si)=>{
         const chave=ei+':'+si;
+        const tag=[s.tipo!=='normal'?ROTULO_TIPO[s.tipo]:'',s.rpe?'RPE '+fmtNum(s.rpe):'']
+          .filter(Boolean).join(' · ');
         return '<div class="set-wrap"><div class="set'+(s.concluida?' done':'')+'">'
         +'<button class="num tipo-'+s.tipo+'" data-tipo="'+chave+'" '
         +'aria-label="Série '+(si+1)+' de '+esc(ex.nome)+': '+ROTULO_TIPO[s.tipo]
-        +'. Toque para trocar o tipo" title="Toque para trocar: normal, aquecimento, falha ou drop">'
+        +'. Toque para trocar o tipo">'
         +(SIGLA_TIPO[s.tipo]||(si+1))+'</button>'
-        +stepper(ei,si,'carga',s.carga,2.5,'Carga da série '+(si+1)+' de '+ex.nome)
-        +stepper(ei,si,'reps',s.reps,1,'Repetições da série '+(si+1)+' de '+ex.nome)
+        +stepper(ei,si,'carga',s,2.5,'Carga da série '+(si+1)+' de '+ex.nome)
+        +stepper(ei,si,'reps',s,1,'Repetições da série '+(si+1)+' de '+ex.nome)
         +'<button class="check" data-check="'+chave+'" aria-pressed="'+s.concluida+'" '
         +'aria-label="Marcar série '+(si+1)+' de '+esc(ex.nome)+' como feita">'+icon('check')+'</button></div>'
-        +'<div class="set-meta"><span class="tipo-label">'+ROTULO_TIPO[s.tipo]+'</span>'
-        +'<button class="rpe-btn" data-rpe-abrir="'+chave+'" aria-expanded="'+(rpeAberto===chave)+'">'
-        +(s.rpe?'RPE '+fmtNum(s.rpe):'+ RPE')+'</button></div>'
-        +(rpeAberto===chave?'<div class="rpe-panel" aria-label="Escolher RPE da série '+(si+1)+'">'
-          +[6,6.5,7,7.5,8,8.5,9,9.5,10].map(v=>'<button data-rpe="'+chave+':'+v+'" class="'
-            +(s.rpe===v?'on':'')+'">'+fmtNum(v)+'</button>').join('')
-          +'<button data-rpe="'+chave+':">Limpar</button></div>':'')
+        +(tag?'<span class="set-tag">'+esc(tag)+'</span>':'')
         +'</div>';
       }).join('')
-      +'<p class="legenda-tipos">Toque no número da série para trocar o tipo: '
-      +'<b>A</b> aquecimento (não conta no volume) · <b>F</b> até a falha · <b>D</b> drop set.</p>'
-      +'<div class="row"><button class="btn ghost" data-addset="'+ei+'" style="min-height:48px;color:var(--blue)">+ Adicionar série</button>'
-      +(ex.series.length>1
-        ?'<button class="btn ghost" data-removeset="'+ei+'" style="min-height:48px;color:#ff9a98">− Remover série</button>':'')
-      +'</div>'
-      +'<div class="ex-tools">'
-      +'<button class="tool-btn'+(superInfo?' on':'')+'" data-superset="'+ei+'">'
-      +(superInfo?'Desfazer superset':'🔗 Superset com o próximo')+'</button>'
-      +'<button class="tool-btn" data-descanso-ex="'+ei+'" aria-label="Descanso de '+esc(ex.nome)+'">'
-      +'⏱ Descanso '+fmt(descansoAtual)+(ex.descanso?' (deste exercício)':' (padrão)')+'</button>'
-      +'<button class="tool-btn'+(calcAnilhas&&calcAnilhas.ei===ei?' on':'')
-      +'" data-calc="'+ei+'">⚖️ Anilhas</button></div>'
-      +calcHTML(ei,ex)
-      +'<label for="nota-'+ei+'" style="margin-top:12px">Nota do exercício</label>'
-      +'<input class="nota-ex" id="nota-'+ei+'" data-nota="'+ei+'" maxlength="140" '
-      +'placeholder="Ex.: banco no furo 4, pegada aberta…" value="'+esc(ex.nota||'')+'">'
+      +'<button class="add-serie" data-addset="'+ei+'">+ Adicionar série</button>'
+      +(aberto?'<div class="avancado"><h4>Opções do exercício</h4>'
+        +'<p class="muted small" style="margin-bottom:6px">Tipo de série e esforço (RPE), se você quiser detalhar.</p>'
+        +ex.series.map((s,si)=>{
+          const chave=ei+':'+si;
+          return '<div class="serie-opcoes"><b>Série '+(si+1)+'</b>'
+          +'<button class="tool-btn" data-tipo="'+chave+'">'+ROTULO_TIPO[s.tipo]+'</button>'
+          +'<button class="tool-btn" data-rpe-abrir="'+chave+'" aria-expanded="'+(rpeAberto===chave)+'">'
+          +(s.rpe?'RPE '+fmtNum(s.rpe):'RPE')+'</button></div>'
+          +(rpeAberto===chave?'<div class="rpe-panel" aria-label="Escolher RPE da série '+(si+1)+'">'
+            +[6,6.5,7,7.5,8,8.5,9,9.5,10].map(v=>'<button data-rpe="'+chave+':'+v+'" class="'
+              +(s.rpe===v?'on':'')+'">'+fmtNum(v)+'</button>').join('')
+            +'<button data-rpe="'+chave+':">Limpar</button></div>':'');
+        }).join('')
+        +'<p class="legenda-tipos"><b>A</b> aquecimento (não conta no volume) · <b>F</b> até a falha · <b>D</b> drop set. Toque no número da série para trocar rápido.</p>'
+        +'<div class="ex-tools">'
+        +'<button class="tool-btn'+(superInfo?' on':'')+'" data-superset="'+ei+'">'
+        +(superInfo?'Desfazer superset':'Superset com o próximo')+'</button>'
+        +'<button class="tool-btn" data-descanso-ex="'+ei+'" aria-label="Descanso de '+esc(ex.nome)+'">'
+        +'Descanso '+fmt(descansoAtual)+(ex.descanso?' (deste exercício)':' (padrão)')+'</button>'
+        +'<button class="tool-btn'+(calcAnilhas&&calcAnilhas.ei===ei?' on':'')
+        +'" data-calc="'+ei+'">Calculadora de anilhas</button>'
+        +(ex.series.length>1
+          ?'<button class="tool-btn" data-removeset="'+ei+'">Remover última série</button>':'')
+        +'<button class="tool-btn" data-removeex="'+ei+'">Remover exercício</button>'
+        +'</div>'
+        +calcHTML(ei,ex)
+        +'<label for="nota-'+ei+'" style="margin-top:14px">Nota (opcional)</label>'
+        +'<input class="nota-ex" id="nota-'+ei+'" data-nota="'+ei+'" maxlength="140" '
+        +'placeholder="Ex.: banco no furo 4, pegada aberta…" value="'+esc(ex.nota||'')+'">'
+        +'</div>':'')
       +'</article>';
     }).join('')
-    +(treino.livre?pickerHTML():'')
-    +'<button class="btn primary block" id="finish" style="min-height:56px;font-size:1.05rem">Finalizar treino ('+st.pct+'%)</button>'
-    +'<button class="btn danger block" id="cancel" style="margin-top:10px">Cancelar treino</button>';
+    +'<button class="btn primary block add-exercise-btn" id="add-exercise-current" '
+    +'type="button" style="margin-top:4px">+ Adicionar exercício</button>'
+    +'<p class="add-exercise-help">Abre a lista completa. Você pode adicionar vários de uma vez.</p>'
+    +'<button class="btn ghost block" id="cancel" style="margin-top:14px;color:#ff9a98">Cancelar treino</button>';
 
+  box.querySelectorAll('[data-opcoes]').forEach(b=>b.onclick=()=>{
+    const ei=+b.dataset.opcoes;
+    opcoesAberto=opcoesAberto===ei?null:ei;
+    if(opcoesAberto===null){ rpeAberto=null; calcAnilhas=null; }
+    renderAtual();
+  });
   box.querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>{
     const [ei,si]=b.dataset.check.split(':').map(Number);
     const ex=treino.exercicios[ei], s=ex.series[si];
-    s.concluida=!s.concluida; persist(); renderAtual(); renderNav();
+    s.concluida=!s.concluida;
+    if(s.concluida){
+      /* Marcou sem digitar: vale o fantasma (última vez/sugestão). */
+      if(s.carga==null){s.carga=num(s.cargaSugerida);s.cargaDoFantasma=true;}
+      if(s.reps==null){s.reps=num(s.repsSugerida)||10;s.repsDoFantasma=true;}
+    }else{
+      /* Desmarcou: o que veio do fantasma volta a ser só fantasma. */
+      if(s.cargaDoFantasma){s.carga=null;s.cargaDoFantasma=false;}
+      if(s.repsDoFantasma){s.reps=null;s.repsDoFantasma=false;}
+    }
+    persist(); renderAtual(); renderNav();
     if(s.concluida){
       const superInfo=posicaoSuperset(ei);
       if(superInfo&&superInfo.primeiro&&!superInfo.segundo)
-        toast('Sem descanso: vai direto para o próximo do superset 🔗');
+        toast('Sem descanso: vai direto para o próximo do superset');
       else iniciarDescanso(ex.descanso||perfil.descanso);
     }
   });
@@ -1000,7 +1445,7 @@ function renderAtual(){
       if(proximo.supersetId){toast('O próximo exercício já está em um superset');return;}
       const id='super-'+Date.now();
       ex.supersetId=id; proximo.supersetId=id;
-      toast('Superset criado: '+ex.nome+' + '+proximo.nome+' 🔗');
+      toast('Superset criado: '+ex.nome+' + '+proximo.nome);
     }
     persist(); renderAtual();
   });
@@ -1018,7 +1463,7 @@ function renderAtual(){
   box.querySelectorAll('[data-calc]').forEach(b=>b.onclick=()=>{
     const ei=+b.dataset.calc, ex=treino.exercicios[ei];
     calcAnilhas=(calcAnilhas&&calcAnilhas.ei===ei)?null
-      :{ei,alvo:num((ex.series.find(s=>num(s.carga)>0)||{}).carga)||60,barra:20};
+      :{ei,alvo:valorEfetivo(ex.series.find(s=>valorEfetivo(s,'carga')>0)||{},'carga')||60,barra:20};
     renderAtual();
   });
   box.querySelectorAll('[data-calc-alvo]').forEach(inp=>inp.addEventListener('input',()=>{
@@ -1036,25 +1481,42 @@ function renderAtual(){
   box.querySelectorAll('[data-nota]').forEach(inp=>inp.addEventListener('input',()=>{
     treino.exercicios[+inp.dataset.nota].nota=inp.value; persist();
   }));
-  box.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{
-    const [ei,si,campo,delta]=b.dataset.step.split(':');
-    const s=treino.exercicios[+ei].series[+si];
-    s[campo]=Math.max(0,Math.round((num(s[campo])+parseFloat(delta))*10)/10);
-    persist();
-    const inp=box.querySelector('input[data-field="'+ei+':'+si+':'+campo+'"]');
-    if(inp)inp.value=s[campo];
+  box.querySelectorAll('[data-step]').forEach(b=>{
+    /* Não tirar o foco do campo ao tocar em −/+: o teclado continua
+       aberto, o stepper flutuante continua visível e o valor digitado
+       não se perde num re-render antes do clique. */
+    b.addEventListener('pointerdown',e=>e.preventDefault());
+    b.onclick=()=>{
+      const [ei,si,campo,delta]=b.dataset.step.split(':');
+      const s=treino.exercicios[+ei].series[+si];
+      const inp=box.querySelector('input[data-field="'+ei+':'+si+':'+campo+'"]');
+      /* Campo vazio: o −/+ parte do fantasma apagado. */
+      const base=(inp&&inp.value.trim()!=='')?num(inp.value):valorEfetivo(s,campo);
+      s[campo]=Math.max(0,Math.round((base+parseFloat(delta))*10)/10);
+      s[campo+'DoFantasma']=false;
+      persist();
+      if(inp)inp.value=fmtNum(s[campo]);
+    };
   });
   box.querySelectorAll('input[data-field]').forEach(inp=>{
+    inp.addEventListener('focus',()=>{try{inp.select();}catch(e){}});
     inp.addEventListener('change',()=>{
       const [ei,si,campo]=inp.dataset.field.split(':');
-      treino.exercicios[+ei].series[+si][campo]=Math.max(0,num(inp.value));
-      inp.value=treino.exercicios[+ei].series[+si][campo]; persist(); renderAtual();
+      const s=treino.exercicios[+ei].series[+si];
+      if(inp.value.trim()===''){ s[campo]=null; } /* apagou: volta o fantasma */
+      else s[campo]=Math.max(0,num(inp.value));
+      s[campo+'DoFantasma']=false;
+      persist(); renderAtual();
     });
   });
   box.querySelectorAll('[data-addset]').forEach(b=>b.onclick=()=>{
     const ex=treino.exercicios[+b.dataset.addset];
-    const last=ex.series[ex.series.length-1]||{reps:10,carga:0};
-    ex.series.push({reps:last.reps,carga:last.carga,concluida:false,tipo:'normal',rpe:null});
+    const last=ex.series[ex.series.length-1];
+    ex.series.push({reps:null,carga:null,
+      repsSugerida:last?valorEfetivo(last,'reps')||10:10,
+      cargaSugerida:last?valorEfetivo(last,'carga'):0,
+      cargaDoFantasma:false,repsDoFantasma:false,
+      concluida:false,tipo:'normal',rpe:null});
     persist(); renderAtual();
   });
   box.querySelectorAll('[data-removeset]').forEach(b=>b.onclick=()=>{
@@ -1066,21 +1528,28 @@ function renderAtual(){
     const ex=treino.exercicios[+b.dataset.removeex];
     confirmar('Remover exercício?','"'+ex.nome+'" sai deste treino.','Remover',()=>{
       treino.exercicios.splice(+b.dataset.removeex,1);
-      persist(); renderAtual(); toast('Exercício removido');});
+      opcoesAberto=null; persist(); renderAtual(); toast('Exercício removido');});
   });
-  if(treino.livre)ligarPicker(box);
-  $('#finish').onclick=finalizarTreino;
+  const btnAdicionar=box.querySelector('#add-exercise-current');
+  if(btnAdicionar) btnAdicionar.onclick=()=>abrirSeletorExercicios('atual');
   $('#cancel').onclick=()=>confirmar('Cancelar treino?',
     'O treino "'+treino.nome+'" em andamento será descartado e não vai para o histórico.',
-    'Cancelar treino',()=>{treino=null;pararDescanso();persist();
-      renderAtual();renderBiblio();renderNav();toast('Treino cancelado');});
+    'Cancelar treino',()=>{treino=null;opcoesAberto=null;pararDescanso();persist();
+      renderAtual();renderTreinos();renderNav();toast('Treino cancelado');});
+  atualizarBarraTreino(); renderContinuar();
 }
-function stepper(ei,si,campo,valor,passo,label){
-  return '<div class="stepper"><button data-step="'+ei+':'+si+':'+campo+':-'+passo+'" '
+function stepper(ei,si,campo,s,passo,label){
+  /* Digitado aparece forte; vazio (ou concluído pelo fantasma) mostra
+     o valor da última vez apagado, como placeholder. */
+  const doFantasma=!!s[campo+'DoFantasma'];
+  const valor=(s[campo]==null||doFantasma)?'':fmtNum(s[campo]);
+  const fantasma=fmtNum(num(s[campo+'Sugerida']));
+  return '<div class="stepper"><button type="button" data-step="'+ei+':'+si+':'+campo+':-'+passo+'" '
     +'aria-label="Diminuir '+esc(label)+'">−</button>'
-    +'<input data-field="'+ei+':'+si+':'+campo+'" value="'+valor+'" inputmode="decimal" '
-    +'aria-label="'+esc(label)+'">'
-    +'<button data-step="'+ei+':'+si+':'+campo+':'+passo+'" '
+    +'<input data-field="'+ei+':'+si+':'+campo+'" value="'+valor+'" placeholder="'+fantasma+'" '
+    +'inputmode="decimal" aria-label="'+esc(label)
+    +(valor===''?', valor sugerido '+fantasma+' da última vez':'')+'">'
+    +'<button type="button" data-step="'+ei+':'+si+':'+campo+':'+passo+'" '
     +'aria-label="Aumentar '+esc(label)+'">+</button></div>';
 }
 function textoPR(pr){
@@ -1095,7 +1564,7 @@ function mostrarResumoTreino(registro){
     : 'Volume '+(registro.comparacaoPct>=0?'+':'')
       +fmtNum(registro.comparacaoPct)+'% vs. treino anterior da mesma divisão ('
       +Math.round(registro.volumeAnterior).toLocaleString('pt-BR')+' kg).';
-  $('#resumo-content').innerHTML='<h2 id="resumo-title">Treino concluído 🎉</h2>'
+  $('#resumo-content').innerHTML='<h2 id="resumo-title">Treino concluído</h2>'
     +'<p class="muted">'+esc(registro.nome)+' · '+esc(registro.data)+'</p>'
     +'<div class="resumo-grid">'
     +'<div><b>'+(registro.duracaoMin||'—')+' min</b><span>duração</span></div>'
@@ -1106,9 +1575,10 @@ function mostrarResumoTreino(registro){
     +(registro.prs.length
       ?'<h3 style="margin:18px 0 8px">Recordes pessoais</h3>'
        +registro.prs.map(pr=>'<span class="pr-badge">'+esc(textoPR(pr))+'</span>').join('')
-      :'<p class="muted small" style="margin-top:14px">Sem PR desta vez — a marca anterior continua de pé. Na próxima, ela cai. 💪</p>');
+      :'<p class="muted small" style="margin-top:14px">Sem PR desta vez — a marca anterior continua de pé. Na próxima, ela cai.</p>');
   $('#resumo-bg').classList.add('show');
 }
+$('#workout-finish').onclick=()=>finalizarTreino();
 $('#resumo-fechar').onclick=()=>$('#resumo-bg').classList.remove('show');
 $('#resumo-historico').onclick=()=>{
   $('#resumo-bg').classList.remove('show'); irPara('perfil');
@@ -1123,7 +1593,11 @@ function finalizarTreino(){
     const snapshot=treino.exercicios.map(ex=>({
       nome:ex.nome,grupo:ex.grupo,nota:ex.nota||'',supersetId:ex.supersetId||null,
       descanso:ex.descanso||null,
-      series:ex.series.map(s=>({...s}))}));
+      /* No histórico, série concluída grava o valor efetivo
+         (digitado ou fantasma) como número de verdade. */
+      series:ex.series.map(s=>({...s,
+        carga:s.concluida?valorEfetivo(s,'carga'):s.carga,
+        reps:s.concluida?valorEfetivo(s,'reps'):s.reps}))}));
     const prs=detectarPRs(snapshot);
     const anterior=historico.find(h=>h.nome===treino.nome);
     const volumeAnterior=anterior?num(anterior.volume):null;
@@ -1135,8 +1609,8 @@ function finalizarTreino(){
       comparacaoPct:(volumeAnterior>0)
         ? Math.round(((st.volume-volumeAnterior)/volumeAnterior*100)*10)/10 : null};
     historico.unshift(registro);
-    treino=null; rpeAberto=null; calcAnilhas=null; pararDescanso(); persist();
-    renderAtual(); renderBiblio(); renderHistorico(); renderNav();
+    treino=null; rpeAberto=null; calcAnilhas=null; opcoesAberto=null; pararDescanso(); persist();
+    renderAtual(); renderTreinos(); renderHistorico(); renderNav();
     mostrarResumoTreino(registro);
   };
   if(st.feitas===0) confirmar('Finalizar sem séries?',
@@ -1157,10 +1631,13 @@ function repetirTreino(id){
       exercicios:h.exercicios.map(ex=>({nome:ex.nome,grupo:ex.grupo,
         nota:ex.nota||'',supersetId:ex.supersetId||null,descanso:ex.descanso||null,
         series:(ex.series.length?ex.series:[{reps:10,carga:0}]).map(s=>({
-          reps:num(s.reps)||10,carga:num(s.carga),concluida:false,
+          reps:null,carga:null,
+          repsSugerida:valorEfetivo(s,'reps')||10,
+          cargaSugerida:valorEfetivo(s,'carga'),
+          cargaDoFantasma:false,repsDoFantasma:false,concluida:false,
           tipo:s.tipo||'normal',rpe:null}))}))};
-    persist(); renderAtual(); renderBiblio(); renderNav(); irPara('atual');
-    toast('Treino repetido: '+h.nome+' 🔁');
+    persist(); renderAtual(); renderTreinos(); renderNav(); irPara('atual');
+    toast('Treino repetido: '+h.nome);
   };
   if(treino) confirmar('Trocar de treino?',
     'Você já tem "'+treino.nome+'" em andamento. Repetir "'+h.nome+'" descarta o atual.',
@@ -1195,7 +1672,7 @@ function pararDescanso(){ clearInterval(timer.id); timer.rodando=false;
   $('#timerbar').classList.remove('show'); pintarTimer(); }
 function avisarFimDescanso(){
   if(navigator.vibrate)navigator.vibrate([200,100,200]);
-  toast('Descanso acabou. Próxima série! 💪');
+  toast('Descanso acabou. Próxima série!');
   if(perfil.som!==false){
     try{ const ctx=new (window.AudioContext||window.webkitAudioContext)();
       [0,.18,.36].forEach(t=>{const o=ctx.createOscillator(),g=ctx.createGain();
@@ -1250,7 +1727,7 @@ function renderNutricao(){
     +r1(r.p)+'g · C '+r1(r.c)+'g · G '+r1(r.g)+'g</div></div>'
     +'<button class="icon-btn del" data-delref="'+r.id+'" aria-label="Excluir '+esc(r.nome)+'">'+icon('trash')+'</button></div>'
   ).join('')
-  :'<div class="empty"><div class="big">🍽️</div>Nada registrado hoje ainda.<br>Use um botão rápido acima ou adicione manualmente.</div>';
+  :'<div class="empty"><div class="big">Nada registrado hoje</div>Use um botão rápido acima ou adicione outra refeição.</div>';
   document.querySelectorAll('[data-delref]').forEach(b=>b.onclick=()=>{
     const r=refeicoes.find(x=>String(x.id)===b.dataset.delref);
     confirmar('Excluir refeição?','"'+(r?r.nome:'')+'" sai dos totais de hoje.','Excluir',()=>{
@@ -1261,7 +1738,7 @@ function renderNutricao(){
 function adicionarRefeicao(r){
   refeicoes.unshift({...r,id:Date.now()+Math.random(),dataISO:hojeISO(),
     hora:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})});
-  persist(); renderNutricao(); toast('Refeição adicionada ✓');
+  persist(); renderNutricao(); toast('Refeição adicionada');
 }
 $('#form-ref').addEventListener('submit',e=>{
   e.preventDefault();
@@ -1289,10 +1766,10 @@ function renderHistorico(){
     +'</div>'
     +((h.exercicios||[]).length
       ?'<button class="btn" data-repetir="'+h.id+'" style="min-height:48px;padding:10px 12px" '
-       +'aria-label="Repetir treino '+esc(h.nome)+'">🔁 Repetir</button>':'')
+       +'aria-label="Repetir treino '+esc(h.nome)+'">Repetir</button>':'')
     +'<button class="icon-btn del" data-delhist="'+h.id+'" aria-label="Excluir treino '+esc(h.nome)+' de '+esc(h.data)+'">'+icon('trash')+'</button></div>';
   }).join('')
-  :'<div class="empty"><div class="big">📈</div>Nenhum treino finalizado ainda.<br>Seu histórico aparece aqui.</div>';
+  :'<div class="empty"><div class="big">Nenhum treino finalizado ainda</div>Seu histórico aparece aqui.</div>';
   document.querySelectorAll('[data-repetir]').forEach(b=>
     b.onclick=()=>repetirTreino(b.dataset.repetir));
   document.querySelectorAll('[data-delhist]').forEach(b=>b.onclick=()=>{
@@ -1374,7 +1851,7 @@ function renderEstatisticas(){
           +'<b>'+qtd+' · '+pct+'%</b></div>';
       }).join('')
       :'<p class="muted small" style="margin-top:8px">Finalize um treino para ver a distribuição. Registros antigos sem exercícios detalhados não entram aqui.</p>')
-    +'<h3 style="margin-top:22px">Recordes pessoais 🏆</h3>'
+    +'<h3 style="margin-top:22px">Recordes pessoais</h3>'
     +(recordes.length?recordes.map(([nome,r])=>
       '<div class="list-item"><div class="grow"><b>'+esc(nome)+'</b>'
       +'<div class="muted small">maior volume num treino: '
@@ -1430,7 +1907,7 @@ $('#form-perfil').addEventListener('submit',e=>{
   perfil.peso=$('#perfil-peso').value.trim();
   perfil.metaProt=num($('#perfil-meta').value)||perfil.metaProt;
   perfil.som=$('#perfil-som').checked;
-  persist(); renderPerfil(); renderNutricao(); toast('Perfil salvo ✓');
+  persist(); renderPerfil(); renderNutricao(); toast('Perfil salvo');
 });
 $('#form-medidas').addEventListener('submit',e=>{
   e.preventDefault();
@@ -1443,7 +1920,7 @@ $('#form-medidas').addEventListener('submit',e=>{
   perfil.medidas.sort((a,b)=>String(b.dataISO).localeCompare(String(a.dataISO)));
   perfil.peso=String(perfil.medidas[0].peso).replace('.',',');
   persist(); e.target.reset(); $('#med-data').value=hojeISO();
-  renderPerfil(); toast('Medida registrada ✓');
+  renderPerfil(); toast('Medida registrada');
 });
 
 /* ================= Conta / login ================= */
@@ -1461,7 +1938,7 @@ function renderConta(){
       +'<button class="btn danger block" id="btn-sair" style="margin-top:16px">Sair da conta</button>';
     $('#btn-sair').onclick=sairDaConta;
   }else{
-    el.innerHTML='<div class="row"><div class="conta-inicial" aria-hidden="true">👤</div>'
+    el.innerHTML='<div class="row"><div class="conta-inicial" aria-hidden="true">V</div>'
       +'<div class="grow"><b>Modo visitante</b>'
       +'<div class="muted small">Seus dados ficam só neste aparelho, sem conta.</div></div></div>'
       +(firebaseConfigurado()
@@ -1568,7 +2045,7 @@ function iniciarFirebase(){
         migrarVisitanteParaConta(novo.uid);
         entrarNoApp();
         if(!perfil.nome&&novo.nome){ perfil.nome=novo.nome; persist(); renderPerfil(); }
-        if(!jaEstava) toast('Olá, '+(novo.nome?novo.nome.split(' ')[0]:'campeão')+'! 💪');
+        if(!jaEstava) toast('Olá, '+(novo.nome?novo.nome.split(' ')[0]:'campeão')+'!');
       }else if(!usuarioAtual){
         /* sem sessão: se já escolheu visitante antes, entra direto */
         let modo=null; try{ modo=localStorage.getItem(CHAVE_MODO); }catch(e){}
