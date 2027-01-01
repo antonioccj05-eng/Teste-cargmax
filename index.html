@@ -125,6 +125,11 @@ nav .dot{position:absolute;top:10px;right:calc(50% - 20px);width:9px;height:9px;
 .seg button{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card2);
   font-weight:700;color:var(--muted)}
 .seg button.on{background:var(--blue);color:#fff;border-color:transparent}
+.livre-card{background:linear-gradient(135deg,rgba(47,123,255,.22),var(--card) 55%);
+  border:1px solid rgba(47,123,255,.55)}
+.nota{color:#8db8ff;font-size:.85rem;margin-top:8px;line-height:1.45}
+.picker-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.picker-item:first-child{border-top:0}
 </style>
 </head>
 <body>
@@ -141,6 +146,13 @@ nav .dot{position:absolute;top:10px;right:calc(50% - 20px);width:9px;height:9px;
     <div class="row between" style="margin-bottom:12px">
       <div><h1>Treinos</h1><p class="muted small">Escolha a divisão e comece.</p></div>
     </div>
+    <article class="card livre-card">
+      <div class="row between"><h2 style="margin:0">✨ Treino livre</h2><span class="tag">do seu jeito</span></div>
+      <p class="muted small" style="margin:6px 0 12px">Monte o treino que quiser: comece vazio e adicione exercícios da biblioteca ou crie os seus.</p>
+      <label for="livre-nome">Nome do treino (opcional)</label>
+      <input id="livre-nome" placeholder="Ex.: Braço e ombro, Treino com a Duda…" autocomplete="off">
+      <button class="btn primary block" id="start-livre" style="margin-top:12px;min-height:54px">▶ Iniciar treino livre</button>
+    </article>
     <div class="chips" id="div-filter" role="tablist" aria-label="Filtrar divisões"></div>
     <div class="div-grid" id="div-list"></div>
 
@@ -272,24 +284,32 @@ const EX = [
  ['Panturrilha em Pé','Panturrilha','Máquina'],['Panturrilha Sentado','Panturrilha','Máquina'],
  ['Panturrilha no Leg Press','Panturrilha','Máquina'],
  ['Abdominal na Máquina','Core','Máquina'],['Abdominal Supra na Polia','Core','Cabo'],
- ['Prancha Isométrica','Core','Peso corporal']
+ ['Prancha Isométrica','Core','Peso corporal'],['Pullover na Polia','Costas','Cabo'],
+ ['Elevação de Pernas','Core','Peso corporal']
 ].map((e,i)=>({id:i+1,nome:e[0],grupo:e[1],equip:e[2]}));
 const exByName = n => EX.find(e=>e.nome===n);
 
 /* exercício: [nome, séries, reps, carga kg] */
 const DIVISOES = [
- {id:'fb-a',nome:'Full Body A',plano:'Full Body',freq:'3x/semana',dur:'~60 min',ex:[
-   ['Agachamento Livre',3,8,40],['Supino Reto com Halteres',3,8,24],['Remada Baixa',3,10,50],
-   ['Stiff',3,8,50],['Desenvolvimento com Halteres',2,10,16],['Rosca Alternada',2,10,12],
-   ['Tríceps Pulley na Corda',2,12,25],['Panturrilha em Pé',3,12,60]]},
- {id:'fb-b',nome:'Full Body B',plano:'Full Body',freq:'3x/semana',dur:'~60 min',ex:[
-   ['Leg Press',3,10,140],['Puxada na Frente',3,10,55],['Supino Inclinado com Halteres',3,8,20],
-   ['Cadeira Flexora',3,10,45],['Elevação Lateral',3,12,10],['Rosca Martelo',2,10,12],
-   ['Tríceps Testa',2,10,20],['Abdominal na Máquina',2,12,30]]},
- {id:'fb-c',nome:'Full Body C',plano:'Full Body',freq:'3x/semana',dur:'~60 min',ex:[
-   ['Agachamento Hack',3,10,60],['Remada Curvada com Barra',3,8,50],['Crucifixo na Máquina',3,12,40],
-   ['Elevação Pélvica na Barra',3,10,60],['Cadeira Extensora',2,12,50],['Face Pull',2,15,20],
-   ['Rosca Scott na Máquina',2,10,30],['Panturrilha Sentado',3,12,40]]},
+ {id:'fb-a',nome:'Full Body A',plano:'Full Body',freq:'3x/semana',dur:'~65-75 min',
+  nota:'Ênfase em quadríceps e peito. Compostos a 6–10 reps descansando 2–3 min; isoladores 12–15 reps, 60–90s. Progressão dupla: bateu o topo das reps em todas as séries, sobe a carga na próxima.',
+  ex:[
+   ['Agachamento Livre',3,8,40],['Supino Reto com Halteres',3,8,24],['Puxada na Frente',3,10,55],
+   ['Stiff',2,10,40],['Elevação Lateral',2,15,8],['Tríceps Pulley na Corda',2,12,25],
+   ['Panturrilha em Pé',3,12,60]]},
+ {id:'fb-b',nome:'Full Body B',plano:'Full Body',freq:'3x/semana',dur:'~65-75 min',
+  nota:'Ênfase em posterior/glúteo e ombro — o stiff é o exercício pesado do dia. No fim, face pull + abdominal em superset (um atrás do outro, sem descanso entre eles).',
+  ex:[
+   ['Stiff',3,8,50],['Desenvolvimento com Halteres',3,10,16],['Remada Baixa',3,10,50],
+   ['Leg Press',2,12,120],['Crucifixo na Máquina',2,12,40],['Rosca Direta na Barra W',2,12,20],
+   ['Face Pull',2,15,20],['Abdominal Supra na Polia',2,12,25]]},
+ {id:'fb-c',nome:'Full Body C',plano:'Full Body',freq:'3x/semana',dur:'~65-75 min',
+  nota:'Ênfase unilateral e peito inclinado: remada e búlgaro corrigem diferença entre os lados. Panturrilha + elevação de pernas em superset no fim.',
+  ex:[
+   ['Supino Inclinado com Halteres',3,10,20],['Remada Unilateral (Serrote)',3,10,24],
+   ['Agachamento Búlgaro',2,10,12],['Cadeira Flexora',2,12,45],
+   ['Elevação Lateral na Polia',2,15,10],['Tríceps Francês',2,12,16],
+   ['Panturrilha Sentado',2,12,40],['Elevação de Pernas',2,12,0]]},
  {id:'upper-a',nome:'Upper A',plano:'Upper/Lower',freq:'4x/semana',dur:'~55 min',ex:[
    ['Supino Reto com Halteres',3,8,24],['Supino Inclinado com Halteres',3,8,20],
    ['Puxada na Frente',3,8,55],['Remada Baixa',3,8,50],['Elevação Lateral',3,12,10],
@@ -305,18 +325,25 @@ const DIVISOES = [
  {id:'lower-b',nome:'Lower B',plano:'Upper/Lower',freq:'4x/semana',dur:'~50 min',ex:[
    ['Leg Press',3,8,140],['Stiff',3,8,50],['Cadeira Flexora',3,10,45],
    ['Cadeira Abdutora',3,12,55],['Panturrilha Sentado',3,12,40],['Panturrilha em Pé',3,12,60]]},
- {id:'push',nome:'Push',plano:'Push/Pull/Legs',freq:'3x/semana',dur:'~55 min',ex:[
-   ['Supino Reto com Halteres',3,8,24],['Supino Inclinado com Halteres',3,8,20],
-   ['Desenvolvimento com Halteres',3,8,18],['Crucifixo na Máquina',3,12,40],
-   ['Elevação Lateral',3,12,10],['Tríceps Pulley na Corda',3,12,25],['Tríceps Testa',2,10,20]]},
- {id:'pull',nome:'Pull',plano:'Push/Pull/Legs',freq:'3x/semana',dur:'~55 min',ex:[
-   ['Puxada na Frente',3,8,55],['Remada Baixa',3,8,50],['Remada Unilateral (Serrote)',3,10,24],
-   ['Face Pull',3,15,20],['Rosca Alternada',3,10,12],['Rosca Martelo',2,10,12],
-   ['Abdominal na Máquina',2,12,30]]},
- {id:'legs',nome:'Legs',plano:'Push/Pull/Legs',freq:'3x/semana',dur:'~55 min',ex:[
-   ['Agachamento Livre',3,8,40],['Leg Press',3,10,140],['Stiff',3,8,50],
-   ['Cadeira Extensora',3,12,50],['Cadeira Flexora',3,12,45],
-   ['Panturrilha em Pé',4,12,60],['Panturrilha Sentado',3,15,40]]}
+ {id:'push',nome:'Push',plano:'Push/Pull/Legs',freq:'3x/semana',dur:'~70-85 min',
+  nota:'Peito, ombro e tríceps 1x/semana, então o volume vai num dia só — sem exagerar: 9 séries de peito já rendem. Supinos e desenvolvimento descansando 2 min; lateral e tríceps 60–90s, perto da falha.',
+  ex:[
+   ['Supino Reto com Halteres',4,8,24],['Supino Inclinado com Halteres',3,10,20],
+   ['Desenvolvimento com Halteres',3,10,16],['Crucifixo na Máquina',2,12,40],
+   ['Elevação Lateral na Polia',3,15,10],['Tríceps Pulley na Corda',2,12,25],
+   ['Tríceps Francês',2,12,16]]},
+ {id:'pull',nome:'Pull',plano:'Push/Pull/Legs',freq:'3x/semana',dur:'~70-85 min',
+  nota:'Costas em 3 ângulos: vertical (puxada), horizontal (remada) e unilateral. Crucifixo invertido cuida do ombro posterior; bíceps já trabalha nas puxadas, por isso 5 séries diretas bastam.',
+  ex:[
+   ['Puxada na Frente',4,10,55],['Remada Baixa',3,10,50],['Remada Unilateral (Serrote)',3,10,24],
+   ['Pullover na Polia',2,12,30],['Crucifixo Invertido',3,15,35],
+   ['Rosca Direta na Barra W',3,10,20],['Rosca Martelo',2,12,12]]},
+ {id:'legs',nome:'Legs',plano:'Push/Pull/Legs',freq:'3x/semana',dur:'~80-90 min',
+  nota:'Perna completa num dia: quadríceps, posterior (stiff + flexora) e glúteo. Agachamento descansando 2–3 min. É o treino mais longo da semana — não pule, senão são 14 dias sem perna.',
+  ex:[
+   ['Agachamento Livre',4,8,40],['Leg Press',3,12,140],['Stiff',3,10,50],
+   ['Mesa Flexora',3,12,40],['Cadeira Extensora',2,12,50],
+   ['Elevação Pélvica na Barra',2,10,60],['Panturrilha em Pé',4,12,60]]}
 ];
 
 const REFEICOES_RAPIDAS = [
@@ -341,7 +368,7 @@ const hojeISO = () => { const d=new Date(); return d.getFullYear()+'-'+String(d.
 /* migração tolerante do formato antigo */
 function normTreino(t){
   if(!t || !Array.isArray(t.exercicios)) return null;
-  return {id:t.id||Date.now(), nome:String(t.nome||'Treino'),
+  return {id:t.id||Date.now(), nome:String(t.nome||'Treino'), livre:!!t.livre,
     iniciadoEm:t.iniciadoEm||'', inicioTs:t.inicioTs||Date.now(),
     exercicios:t.exercicios.map(ex=>({
       nome:String(ex.nome||'Exercício').replace(/\s*\(\d+\)\s*$/,''),
@@ -422,7 +449,8 @@ function renderTreinos(){
     const totalSeries=d.ex.reduce((a,e)=>a+e[1],0);
     return '<article class="card div-card"><div class="row between"><h3>'+esc(d.nome)+'</h3>'
       +'<span class="tag">'+esc(d.plano)+'</span></div>'
-      +'<p class="muted small" style="margin-top:4px">'+esc(d.freq)+' · '+esc(d.dur)+' · '+totalSeries+' séries</p><ul>'
+      +'<p class="muted small" style="margin-top:4px">'+esc(d.freq)+' · '+esc(d.dur)+' · '+totalSeries+' séries</p>'
+      +(d.nota?'<p class="nota">'+esc(d.nota)+'</p>':'')+'<ul>'
       +d.ex.map(e=>'<li><span>'+esc(e[0])+'</span><span>'+e[1]+'×'+e[2]+'</span></li>').join('')
       +'</ul><button class="btn primary block" data-start="'+d.id+'">▶ Iniciar '+esc(d.nome)+'</button></article>';
   }).join('');
@@ -470,6 +498,69 @@ function iniciarDivisao(id){
     'Iniciar novo',comecar);
   else comecar();
 }
+function iniciarLivre(){
+  const nome=($('#livre-nome').value||'').trim()||'Treino livre';
+  const comecar=()=>{
+    treino={id:Date.now(),nome,livre:true,inicioTs:Date.now(),
+      iniciadoEm:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),
+      exercicios:[]};
+    $('#livre-nome').value='';
+    persist(); renderAtual(); renderBiblio(); irPara('atual');
+    toast('Treino livre iniciado. Adicione os exercícios! ✨');
+  };
+  if(treino) confirmar('Trocar de treino?',
+    'Você já tem "'+treino.nome+'" em andamento. Iniciar o treino livre descarta o atual.',
+    'Iniciar novo',comecar);
+  else comecar();
+}
+$('#start-livre').onclick=iniciarLivre;
+
+let buscaPicker='';
+function pickerHTML(){
+  const q=buscaPicker.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const lista=EX.filter(e=>!q||norm(e.nome).includes(q)||norm(e.grupo).includes(q)).slice(0,30);
+  return '<article class="card"><h3 style="margin-bottom:10px">➕ Adicionar exercício</h3>'
+    +'<label for="picker-busca">Buscar na biblioteca</label>'
+    +'<input id="picker-busca" type="search" placeholder="Ex.: supino, costas, rosca…" '
+    +'autocomplete="off" value="'+esc(buscaPicker)+'">'
+    +'<div style="margin-top:6px">'
+    +(lista.length?lista.map(e=>'<div class="picker-item"><div class="grow"><b>'+esc(e.nome)+'</b>'
+      +'<div class="muted small">'+esc(e.grupo)+' · '+esc(e.equip)+'</div></div>'
+      +'<button class="icon-btn" data-pick="'+e.id+'" aria-label="Adicionar '+esc(e.nome)+'">'+icon('plus')+'</button></div>').join('')
+      :'<p class="muted small" style="padding:12px 0">Nada encontrado. Crie um exercício personalizado abaixo.</p>')
+    +'</div>'
+    +'<label for="custom-nome" style="margin-top:14px">Exercício personalizado</label>'
+    +'<div class="row"><input id="custom-nome" class="grow" placeholder="Nome do exercício" autocomplete="off">'
+    +'<button class="btn primary" id="custom-add" style="flex:0 0 auto">Adicionar</button></div>'
+    +'</article>';
+}
+function ligarPicker(box){
+  const inp=box.querySelector('#picker-busca');
+  if(inp) inp.addEventListener('input',()=>{
+    buscaPicker=inp.value; const pos=inp.selectionStart;
+    renderAtual();
+    const novo=$('#picker-busca'); if(novo){novo.focus();
+      try{novo.setSelectionRange(pos,pos);}catch(e){}}
+  });
+  box.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
+    const e=EX.find(x=>x.id==b.dataset.pick); if(!e||!treino)return;
+    treino.exercicios.push({nome:e.nome,grupo:e.grupo,
+      series:[1,2,3].map(()=>({reps:10,carga:0,concluida:false}))});
+    persist(); renderAtual(); toast(e.nome+' adicionado ✓');
+  });
+  const addCustom=()=>{
+    const nome=($('#custom-nome').value||'').trim();
+    if(!nome){toast('Digite o nome do exercício');return;}
+    treino.exercicios.push({nome,grupo:'Personalizado',
+      series:[1,2,3].map(()=>({reps:10,carga:0,concluida:false}))});
+    persist(); renderAtual(); toast(nome+' adicionado ✓');
+  };
+  const btn=box.querySelector('#custom-add');
+  if(btn)btn.onclick=addCustom;
+  const cn=box.querySelector('#custom-nome');
+  if(cn)cn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addCustom();}});
+}
 function statsTreino(){
   if(!treino) return {feitas:0,total:0,pct:0,volume:0};
   let feitas=0,total=0,volume=0;
@@ -482,9 +573,12 @@ function renderAtual(){
   if(!treino){
     box.innerHTML='<h1 style="margin-bottom:14px">Treino atual</h1><div class="card empty">'
       +'<div class="big">🏋️</div><b>Nenhum treino em andamento</b>'
-      +'<p style="margin:8px 0 18px">Escolha uma divisão e comece agora.</p>'
-      +'<button class="btn primary" id="go-treinos">Ver treinos</button></div>';
-    $('#go-treinos').onclick=()=>irPara('treinos'); return;
+      +'<p style="margin:8px 0 18px">Escolha uma divisão ou monte um treino livre.</p>'
+      +'<div class="row" style="justify-content:center;flex-wrap:wrap">'
+      +'<button class="btn primary" id="go-treinos">Ver treinos</button>'
+      +'<button class="btn" id="go-livre">✨ Treino livre</button></div></div>';
+    $('#go-treinos').onclick=()=>irPara('treinos');
+    $('#go-livre').onclick=()=>{irPara('treinos');iniciarLivre();}; return;
   }
   const st=statsTreino();
   box.innerHTML='<div class="row between" style="margin-bottom:6px"><h1>'+esc(treino.nome)+'</h1>'
@@ -492,9 +586,15 @@ function renderAtual(){
     +'<p class="muted small" style="margin-bottom:12px">'+st.feitas+' de '+st.total+' séries · '
     +st.volume.toLocaleString('pt-BR')+' kg de volume</p>'
     +'<div class="progress" style="margin-bottom:16px"><i style="width:'+st.pct+'%"></i></div>'
+    +(treino.livre&&!treino.exercicios.length
+      ?'<div class="card empty"><div class="big">✨</div><b>Treino vazio por enquanto</b>'
+       +'<p style="margin-top:8px">Adicione o primeiro exercício aqui embaixo e monte do seu jeito.</p></div>':'')
     +treino.exercicios.map((ex,ei)=>
       '<article class="card"><div class="row between"><h3>'+esc(ex.nome)+'</h3>'
-      +'<span class="muted small">'+esc(ex.grupo)+'</span></div>'
+      +(treino.livre
+        ?'<button class="icon-btn del" data-removeex="'+ei+'" aria-label="Remover '+esc(ex.nome)+' do treino">'+icon('trash')+'</button>'
+        :'<span class="muted small">'+esc(ex.grupo)+'</span>')+'</div>'
+      +(treino.livre&&ex.grupo?'<p class="muted small">'+esc(ex.grupo)+'</p>':'')
       +'<div class="field-labels" style="margin-top:10px"><span></span><span>Carga (kg)</span><span>Reps</span><span></span></div>'
       +ex.series.map((s,si)=>
         '<div class="set'+(s.concluida?' done':'')+'"><span class="num">'+(si+1)+'</span>'
@@ -503,8 +603,11 @@ function renderAtual(){
         +'<button class="check" data-check="'+ei+':'+si+'" aria-pressed="'+s.concluida+'" '
         +'aria-label="Marcar série '+(si+1)+' de '+esc(ex.nome)+' como feita">'+icon('check')+'</button></div>'
       ).join('')
-      +'<button class="btn ghost" data-addset="'+ei+'" style="min-height:48px;color:var(--blue)">+ Adicionar série</button>'
-      +'</article>').join('')
+      +'<div class="row"><button class="btn ghost" data-addset="'+ei+'" style="min-height:48px;color:var(--blue)">+ Adicionar série</button>'
+      +(treino.livre&&ex.series.length>1
+        ?'<button class="btn ghost" data-removeset="'+ei+'" style="min-height:48px;color:#ff9a98">− Remover série</button>':'')
+      +'</div></article>').join('')
+    +(treino.livre?pickerHTML():'')
     +'<button class="btn primary block" id="finish" style="min-height:56px;font-size:1.05rem">Finalizar treino ('+st.pct+'%)</button>'
     +'<button class="btn danger block" id="cancel" style="margin-top:10px">Cancelar treino</button>';
 
@@ -535,6 +638,18 @@ function renderAtual(){
     ex.series.push({reps:last.reps,carga:last.carga,concluida:false});
     persist(); renderAtual();
   });
+  box.querySelectorAll('[data-removeset]').forEach(b=>b.onclick=()=>{
+    const ex=treino.exercicios[+b.dataset.removeset];
+    if(ex.series.length>1)ex.series.pop();
+    persist(); renderAtual();
+  });
+  box.querySelectorAll('[data-removeex]').forEach(b=>b.onclick=()=>{
+    const ex=treino.exercicios[+b.dataset.removeex];
+    confirmar('Remover exercício?','"'+ex.nome+'" sai deste treino.','Remover',()=>{
+      treino.exercicios.splice(+b.dataset.removeex,1);
+      persist(); renderAtual(); toast('Exercício removido');});
+  });
+  if(treino.livre)ligarPicker(box);
   $('#finish').onclick=finalizarTreino;
   $('#cancel').onclick=()=>confirmar('Cancelar treino?',
     'O treino "'+treino.nome+'" em andamento será descartado e não vai para o histórico.',
