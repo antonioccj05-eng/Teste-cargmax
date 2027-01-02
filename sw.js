@@ -1,8 +1,8 @@
 /* CargaMax — service worker mínimo: cache do app para uso offline.
    Nunca cacheia autenticação nem respostas de outros domínios
    (Firebase/Google): login sempre vai direto para a rede. */
-const CACHE = 'cargamax-v7';
-const ARQUIVOS = ['./', './index.html', './manifest.json'];
+const CACHE = 'cargamax-v8';
+const ARQUIVOS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-180.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
